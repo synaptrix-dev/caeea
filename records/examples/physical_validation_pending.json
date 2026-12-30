@@ -1,0 +1,17 @@
+{
+  "id": "PHY-41C2F3178E1B",
+  "board_identity": "ESP8266 NodeMCU V3 LoLin",
+  "board_revision": "unverified",
+  "procedure": "Upload an approved GPIO LED test and observe D4/GPIO2.",
+  "expected_result": "Active-low LED behavior on the tested board.",
+  "status": "pending-human-confirmation",
+  "human_confirmed": false,
+  "human_confirmed_by": null,
+  "confirmation_method": null,
+  "supporting_evidence": [],
+  "physical_claim": false,
+  "verification_level": "V3",
+  "created_at": "2026-12-30T17:30:46+00:00",
+  "confirmed_at": null,
+  "actual_result": null
+}

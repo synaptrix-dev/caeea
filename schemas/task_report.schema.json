@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/task_report.schema.json",
+  "title": "CAEEA Structured Task Execution Report",
+  "type": "object",
+  "required": [
+    "schema_version", "report_id", "task", "classification", "context",
+    "required_validation", "validations", "project_state", "traceability",
+    "physical_validation_performed", "status", "acceptance_status", "model_integration"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "report_id": {"type": "string", "pattern": "^RPT-[A-F0-9]{12}$"},
+    "task": {"type": "string", "minLength": 1},
+    "workflow_id": {"type": ["string", "null"]},
+    "classification": {"type": "object"},
+    "context": {"type": "object"},
+    "required_validation": {"type": "array", "items": {"type": "string"}},
+    "validations": {"type": "array", "items": {"type": "object"}},
+    "project_state": {"type": "object"},
+    "traceability": {"type": "object"},
+    "physical_validation_performed": {"type": "boolean"},
+    "status": {"enum": ["planned", "passed", "failed", "blocked", "inconclusive"]},
+    "acceptance_status": {"enum": ["unverified", "partially_verified", "verified", "blocked"]},
+    "model_integration": {"const": "out_of_scope"},
+    "engineering_steps": {"type": "array", "items": {"type": "string"}},
+    "acceptance_criteria": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

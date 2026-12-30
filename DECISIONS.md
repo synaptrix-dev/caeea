@@ -89,3 +89,23 @@
 **Rationale:** The initial use cases are deterministic and do not justify a database, vector index or third-party framework.
 
 **Consequences:** Provider independence is established for the initial core. A future CLI or adapter can reuse the modules without importing Copilot APIs.
+
+## ADR-010: Add a deterministic CLI and workflow engine
+
+**Status:** Accepted
+
+**Decision:** Milestone 03 uses a local Python CLI and workflow engine. It composes existing deterministic classifier, context, validation and project-state components.
+
+**Rationale:** This establishes an executable runtime without a database, multi-agent framework or model-provider integration.
+
+**Consequences:** The reference GPIO workflow is planning evidence only. Build and physical validations remain separate and require real evidence later.
+
+## ADR-011: Require explicit human confirmation for physical evidence
+
+**Status:** Accepted
+
+**Decision:** Tool execution may record build, test and static-analysis results, but only a human-controlled physical-intake confirmation may generate a V3 physical validation claim.
+
+**Rationale:** Software execution cannot prove board behavior or electrical correctness.
+
+**Consequences:** The physical workflow remains non-automatic, evidence-backed and auditable.

@@ -1,0 +1,14 @@
+{
+  "status": "not-run",
+  "exit_code": null,
+  "command": [],
+  "stdout": "",
+  "stderr": "No platformio*.ini found",
+  "duration_seconds": 0.0,
+  "tool": "platformio",
+  "verification_level": "V1",
+  "physical_claim": false,
+  "warnings": [],
+  "ram_report": null,
+  "flash_report": null
+}

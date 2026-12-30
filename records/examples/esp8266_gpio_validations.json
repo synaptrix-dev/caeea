@@ -1,0 +1,34 @@
+{
+  "validations": [
+    {
+      "id": "VAL-ESP-GPIO-001",
+      "type": "source_review",
+      "status": "passed",
+      "verification_level": "V0",
+      "physical_claim": false,
+      "requirement_ids": ["REQ-ESP-001"],
+      "artifact": "workflows/esp8266_gpio.json",
+      "notes": "Workflow document and evidence scope reviewed."
+    },
+    {
+      "id": "VAL-ESP-GPIO-002",
+      "type": "build",
+      "status": "not-run",
+      "verification_level": "V1",
+      "physical_claim": false,
+      "requirement_ids": ["REQ-ESP-001"],
+      "artifact": null,
+      "notes": "Live firmware source and compatible PlatformIO environment are unavailable."
+    },
+    {
+      "id": "VAL-ESP-GPIO-003",
+      "type": "physical_validation",
+      "status": "not-run",
+      "verification_level": "V3",
+      "physical_claim": false,
+      "requirement_ids": ["REQ-ESP-001"],
+      "artifact": null,
+      "notes": "No hardware upload or LED observation was performed in this milestone."
+    }
+  ]
+}

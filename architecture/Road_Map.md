@@ -207,6 +207,17 @@ Completed:
 - 11 core tests pass; six example records pass validation.
 - PlatformIO startup failure documented; no firmware build or physical claim made.
 
+## Milestone 03 status
+
+Completed:
+
+- Deterministic CLI entry point.
+- Workflow orchestration across classification, context, validation and project state.
+- Structured JSON task-execution reports.
+- Independent ESP8266 GPIO reference workflow.
+- Explicit build and physical-validation separation.
+- CLI and integration tests.
+
 ## Recommended Milestone 03
 
 **Milestone 03 — Restored ESP8266 reference implementation and first executable workflow.**
@@ -217,3 +228,24 @@ Completed:
 4. Run and record actual build/test outputs, tool versions and RAM/Flash results.
 5. Promote the core into a small CLI entry point for classification, context, validation and state operations.
 6. Add a fixture for a real software build result and an explicit physical-validation not-run record.
+
+## Milestone 04 status
+
+Completed:
+
+- Isolated PlatformIO installation in `.venv`.
+- Controlled build, host-test and static-analysis execution adapters.
+- Compiler/test/static output capture and exit-code records.
+- Human-controlled physical-validation intake and confirmation.
+- Workflow integration for software and physical validation records.
+- Failure-path and integration tests.
+
+## Recommended Milestone 05
+
+**Milestone 05 — A reproducible ESP8266 execution baseline.**
+
+1. Restore or create one intentionally approved ESP8266 PlatformIO project.
+2. Run real host/build/static validation through the Milestone 04 adapters.
+3. Capture memory reports and compiler diagnostics.
+4. Conduct a human-controlled GPIO hardware test with board revision and supporting evidence.
+5. Promote only that confirmed hardware behavior to C1 evidence.

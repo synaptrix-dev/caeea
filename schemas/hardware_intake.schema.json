@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/hardware_intake.schema.json",
+  "title": "CAEEA Human-Controlled Physical Validation Intake",
+  "type": "object",
+  "required": ["id", "board_identity", "board_revision", "procedure", "expected_result", "status", "human_confirmed", "supporting_evidence", "physical_claim", "verification_level", "created_at"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^PHY-[A-F0-9]{12}$"},
+    "board_identity": {"type": "string", "minLength": 1},
+    "board_revision": {"type": "string", "minLength": 1},
+    "procedure": {"type": "string", "minLength": 1},
+    "expected_result": {"type": "string", "minLength": 1},
+    "status": {"enum": ["pending-human-confirmation", "passed", "failed", "inconclusive"]},
+    "human_confirmed": {"type": "boolean"},
+    "human_confirmed_by": {"type": ["string", "null"]},
+    "confirmation_method": {"type": ["string", "null"]},
+    "supporting_evidence": {"type": "array", "items": {"type": "string"}},
+    "physical_claim": {"type": "boolean"},
+    "verification_level": {"const": "V3"},
+    "created_at": {"type": "string"},
+    "confirmed_at": {"type": ["string", "null"]},
+    "actual_result": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "passed"}}}, "then": {"properties": {"human_confirmed": {"const": true}, "physical_claim": {"const": true}, "supporting_evidence": {"minItems": 1}}}},
+    {"if": {"properties": {"status": {"const": "pending-human-confirmation"}}}, "then": {"properties": {"human_confirmed": {"const": false}, "physical_claim": {"const": false}}}}
+  ],
+  "additionalProperties": true
+}

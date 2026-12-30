@@ -113,3 +113,23 @@ A task is complete only when its lifecycle deliverable is traced to requirements
 - JSON syntax: 12 schema/example files parsed successfully.
 - Example record validation: 6 records passed status/reference checks.
 - Physical hardware validation: not performed; no C1 claim is created by this milestone.
+
+## 11. Milestone 03 validation result
+
+- Workflow engine source review: completed.
+- CLI classify/context/workflow/reference execution: verified through integration tests.
+- ESP8266 reference source-review record: V0 passed.
+- ESP8266 reference build record: V1 not-run.
+- ESP8266 physical LED record: V3 not-run.
+- Physical-validation flag: false.
+- Complete integration suite: 17 tests passed.
+- No model provider or physical hardware result was added.
+
+## 12. Milestone 04 validation result
+
+- PlatformIO isolation: verified as PlatformIO Core 6.2.0 in the project virtual environment.
+- PlatformIO controlled execution: attempted; no build ran because no platform configuration exists.
+- Host test execution: 28 tests passed in one captured run.
+- Cppcheck adapter: available as Cppcheck 2.13.0; result not-run because no C/C++ source existed in the selected path.
+- Physical hardware: a pending human-controlled intake record was created; no human confirmation or physical claim exists.
+- Integration suite: execution, failure-path and physical-intake tests passed.

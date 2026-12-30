@@ -1,0 +1,29 @@
+{
+  "id": "WF-ESP8266-GPIO-001",
+  "task": "Plan an evidence-traced ESP8266 GPIO engineering task for the onboard LED and avoid boot-sensitive or flash-reserved pins",
+  "requirement_ids": ["REQ-ESP-001"],
+  "decision_ids": ["DEC-CORE-001"],
+  "evidence_ids": ["EV-ESP-001"],
+  "known_defects": [],
+  "unresolved_issues": [
+    "Exact LoLin V3 PCB/module revision remains unverified",
+    "GPIO output implementation is outside this milestone and requires an approved source baseline",
+    "Physical upload and LED observation remain not performed"
+  ],
+  "engineering_steps": [
+    "Identify the target board and distinguish MCU, module, header and fitted-board scopes",
+    "Select D4/GPIO2 only for the tested board's active-low blue onboard LED workflow",
+    "Reject GPIO6-GPIO11 flash-reserved pins",
+    "Reject GPIO0/GPIO15 normal boot-pin use unless boot conditions are explicitly justified",
+    "Document GPIO2 boot-strap timing and initialize the physical level to LED-off during reset",
+    "Add host/build validation where source and a compatible PlatformIO toolchain exist",
+    "Require actual board upload and observation before assigning C1 physical evidence"
+  ],
+  "acceptance_criteria": [
+    "The selected GPIO and board scope are explicit",
+    "C1-C5 evidence remains attached to each hardware claim",
+    "Boot and flash pin conflicts are rejected or justified",
+    "Software validation and physical validation remain separate",
+    "No physical LED claim is inferred unless V3 evidence is provided"
+  ]
+}

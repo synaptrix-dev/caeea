@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/execution_result.schema.json",
+  "title": "CAEEA Engineering Tool Execution Result",
+  "type": "object",
+  "required": ["status", "exit_code", "command", "stdout", "stderr", "duration_seconds", "tool", "verification_level", "physical_claim"],
+  "properties": {
+    "status": {"enum": ["passed", "failed", "not-run", "inconclusive"]},
+    "exit_code": {"type": ["integer", "null"]},
+    "command": {"type": "array", "items": {"type": "string"}},
+    "stdout": {"type": "string"},
+    "stderr": {"type": "string"},
+    "duration_seconds": {"type": "number", "minimum": 0},
+    "tool": {"type": "string"},
+    "verification_level": {"enum": ["V0", "V1", "V2", "V3"]},
+    "physical_claim": {"const": false},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "ram_report": {"type": ["string", "null"]},
+    "flash_report": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

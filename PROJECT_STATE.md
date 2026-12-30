@@ -71,3 +71,22 @@ Last audited: 2026-12-30
 - First executable core: `core/task_classifier.py`, `core/context_selector.py`, `core/validation_processor.py`, `core/project_state.py` and `core/record_validator.py` are implemented.
 - Physical hardware: no hardware test was performed in Milestone 02.
 - Reproducible build baseline: blocked until source and compatible PlatformIO configuration are restored or intentionally created.
+
+## Milestone 03 runtime update
+
+- CLI: `scripts/caeea.py` provides `classify`, `context`, `workflow` and `reference` commands.
+- Workflow engine: integrates classification, context selection, validation processing and project-state merging.
+- Structured reports: JSON task reports include workflow, classification, context, validation, traceability and acceptance status.
+- Reference workflow: `workflows/esp8266_gpio.json` demonstrates an ESP8266 GPIO engineering task independent of old firmware source.
+- Validation integration: reference workflow includes source-review passed, build not-run and physical validation not-run records.
+- Integration tests: 17 total tests pass, including CLI and full reference-workflow execution.
+- Physical hardware: no upload or hardware observation was performed.
+
+## Milestone 04 tool-execution update
+
+- Isolated PlatformIO: `.venv` contains PlatformIO Core 6.2.0.
+- PlatformIO build: not-run because the live repository has no `platformio*.ini`.
+- Host test execution: 28 tests passed and captured in `records/executions/host-tests.json`.
+- Cppcheck: 2.13.0 available; static analysis of `core/` was not-run because no C/C++ source files exist there.
+- Hardware intake: a pending V3 record exists and no physical claim is active.
+- AI/model integration remains out of scope.

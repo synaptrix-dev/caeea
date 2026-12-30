@@ -1,0 +1,12 @@
+{
+  "status": "not-run",
+  "exit_code": null,
+  "command": [],
+  "stdout": "",
+  "stderr": "No C/C++ source files found",
+  "duration_seconds": 0.0,
+  "tool": "cppcheck",
+  "verification_level": "V1",
+  "physical_claim": false,
+  "warnings": []
+}

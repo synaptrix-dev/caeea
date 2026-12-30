@@ -170,3 +170,28 @@ The following components are implemented and provider-independent:
 - `knowledge/context_manifest.json`: local context metadata.
 
 No model provider, Copilot API, vector database, automatic model switching or autonomous multi-agent orchestration is implemented.
+
+## 11. Milestone 03 runtime foundation
+
+The Milestone 03 runtime adds:
+
+- `scripts/caeea.py`: provider-independent CLI for classify, context, workflow and reference commands.
+- `core/workflow_engine.py`: orchestrates classification, context selection, validation normalization and project-state updates.
+- `core/report_validator.py`: verifies required report structure and prohibits V1/V2 results from becoming physical claims.
+- `schemas/task_report.schema.json`: structured execution-report contract.
+- `workflows/esp8266_gpio.json`: reference engineering workflow for GPIO planning.
+- `records/examples/esp8266_gpio_validations.json`: source-review/build/physical-validation fixtures.
+
+This runtime is not a model agent. It performs deterministic local workflow operations only. It does not provide or imply AI model routing.
+
+## 12. Milestone 04 tool execution and evidence intake
+
+Milestone 04 adds controlled local execution adapters:
+
+- `core/execution_tools.py`: subprocess execution, exit-code capture, timeout handling, output capture and memory-report parsing.
+- `core/hardware_intake.py`: pending human physical-validation records and explicit confirmation.
+- CLI commands: `execute-build`, `execute-test`, `execute-static`, `physical-intake` and `physical-confirm`.
+- Execution artifacts: `records/executions/`.
+- PlatformIO is isolated in `.venv` with PlatformIO Core 6.2.0.
+
+Execution records remain `V0` or `V1` unless a human-confirmed `V3` physical-intake record is supplied. Host tests and static analysis never imply hardware validation.

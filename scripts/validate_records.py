@@ -32,6 +32,42 @@ def main() -> int:
             failed = True
             continue
 
+        if str(record.get("id", "")).startswith("PHY-"):
+            allowed_status = {"pending-human-confirmation", "passed", "failed", "inconclusive"}
+            errors = []
+            if record.get("status") not in allowed_status:
+                errors.append("invalid physical validation status")
+            if record.get("human_confirmed") is True and record.get("status") != "passed":
+                errors.append("human confirmation is only valid with passed status")
+            if record.get("physical_claim") and not record.get("human_confirmed"):
+                errors.append("physical_claim requires human_confirmed")
+            if record.get("physical_claim") and not record.get("supporting_evidence"):
+                errors.append("physical_claim requires supporting_evidence")
+            if record.get("verification_level") != "V3":
+                errors.append("physical validation requires verification_level V3")
+            if errors:
+                print(f"FAIL {path.relative_to(ROOT)}:")
+                for error in errors:
+                    print(f"  - {error}")
+                failed = True
+            else:
+                print(f"PASS {path.relative_to(ROOT)}")
+            continue
+
+        if "validations" in record and isinstance(record["validations"], list):
+            nested_errors = []
+            for index, validation in enumerate(record["validations"]):
+                nested_errors += [f"validations[{index}]: {error}" for error in validate_record("validation", validation)]
+                nested_errors += [f"validations[{index}]: {error}" for error in validate_record_references(ROOT, validation)]
+            if nested_errors:
+                print(f"FAIL {path.relative_to(ROOT)}:")
+                for error in nested_errors:
+                    print(f"  - {error}")
+                failed = True
+            else:
+                print(f"PASS {path.relative_to(ROOT)}")
+            continue
+
         record_type = next((name for name in TYPE_BY_FILE if name in path.stem), None)
         if record_type is None:
             print(f"FAIL {path.relative_to(ROOT)}: cannot infer record type")
