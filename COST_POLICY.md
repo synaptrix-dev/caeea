@@ -81,3 +81,10 @@ Do not convert Copilot premium-request usage into dollars or credits without an 
 ## 8. User controls
 
 Future adapters may expose per-project budgets or model caps, but no budget should disable engineering quality gates. Unsafe or C5-only hardware actions should not proceed merely to save cost; they should stop or request the missing evidence/human action.
+
+## Milestone 02 implementation status
+
+- No automatic model switching is implemented.
+- No provider usage or credit accounting is implemented.
+- The deterministic core performs local file and JSON operations without model invocation.
+- Cost values remain unavailable unless a provider adapter supplies authoritative usage data.

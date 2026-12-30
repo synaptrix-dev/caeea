@@ -1,0 +1,9 @@
+{
+  "id": "DEC-CORE-001",
+  "title": "Use lightweight deterministic core records",
+  "status": "accepted",
+  "rationale": "A standard-library core is sufficient for initial task, context, validation and project-state processing; no database or vector store is justified yet.",
+  "requirement_ids": ["REQ-ESP-001"],
+  "evidence_ids": ["EV-ESP-001"],
+  "consequences": ["Core remains independent of provider APIs", "Validation evidence stays machine-readable and inspectable"]
+}

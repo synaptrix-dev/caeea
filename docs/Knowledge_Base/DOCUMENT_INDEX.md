@@ -1,4 +1,6 @@
-# Documentation Index
+# Documentation Index — Legacy Section
+
+> **Milestone 02 reconciliation notice:** This legacy file contains repeated/duplicate sections and historical source references. Use [DOCUMENT_INDEX_RECONCILED.md](DOCUMENT_INDEX_RECONCILED.md) as the live concise index. Historical claims below remain preserved but must not be interpreted as a newly reproduced firmware baseline. In particular, no `platformio.ini` or firmware source directory exists in the live repository at this milestone.
 
 Status terminology: **PHYSICALLY VERIFIED** means direct hardware testing was performed. **VERIFIED** means authoritative source confirmation. **SCHEMATIC-DERIVED** means present in a board schematic. **CONFIGURATION-SPECIFIED** means dependent on board/build/SDK/framework configuration. **UNVERIFIED** means not established by available evidence. **CONFLICTING** means sources disagree.
 

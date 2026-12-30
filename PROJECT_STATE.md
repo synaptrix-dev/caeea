@@ -59,3 +59,15 @@ Last audited: 2026-12-30
 - The architecture proposal includes a large target tree that could encourage premature abstraction.
 - The evidence scheme is strong but not backed by machine-readable records or automated enforcement.
 - MCP availability is environment configuration, not proof of tool behavior or permission.
+
+## Milestone 02 live update
+
+- Repository integrity: HEAD is `29eb84d`; the knowledge-base move is committed; no source trees or uncommitted user files remain.
+- Git recovery: no alternate branches or dangling objects were found. No trustworthy historical firmware source/configuration is recoverable from local Git objects.
+- Live firmware baseline: unavailable. No `platformio.ini`, `src/`, `include/`, `lib/`, `test/` or `boards/` files exist.
+- PlatformIO availability: the `platformio` command is installed, but the local package fails at startup with `PlatformioCLI.resultcallback`/Click incompatibility. No firmware build was run.
+- Host tests: 11 deterministic CAEEA tests pass.
+- JSON validation: 12 schema/example JSON files pass syntax validation and 6 example records pass reference/status checks.
+- First executable core: `core/task_classifier.py`, `core/context_selector.py`, `core/validation_processor.py`, `core/project_state.py` and `core/record_validator.py` are implemented.
+- Physical hardware: no hardware test was performed in Milestone 02.
+- Reproducible build baseline: blocked until source and compatible PlatformIO configuration are restored or intentionally created.

@@ -53,3 +53,7 @@ Every important hardware statement should carry one of these evidence levels:
 - **C5 — Unverified/assumed:** not established by matching evidence and must not be treated as a confirmed specification.
 
 The legacy LED labels, pinout images and old NodeMCU schematic do not by themselves establish C2 evidence for the user's board. The blue onboard LED is C1 only for the board on which it was physically tested. Chip-level facts are C3. Build output is C4. An exact matching board schematic and verified PCB/module markings are required for C2.
+
+## Milestone 02 live index
+
+Use [DOCUMENT_INDEX_RECONCILED.md](DOCUMENT_INDEX_RECONCILED.md) for the concise live source inventory and [KNOWLEDGE_RECONCILIATION.md](KNOWLEDGE_RECONCILIATION.md) for repaired and unresolved references.

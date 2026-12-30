@@ -1,0 +1,10 @@
+{
+  "requirement_id": "REQ-ESP-001",
+  "decision_ids": ["DEC-CORE-001"],
+  "implementation_refs": ["core/task_classifier.py", "core/context_selector.py", "core/validation_processor.py", "core/project_state.py"],
+  "test_refs": ["tests/test_m02_core.py"],
+  "evidence_ids": ["EV-ESP-001"],
+  "validation_ids": ["VAL-CORE-001"],
+  "acceptance_status": "partially_verified",
+  "reason": "The deterministic core and 11 host tests passed. Firmware build and physical hardware acceptance remain unavailable."
+}

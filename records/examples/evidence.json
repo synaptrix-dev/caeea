@@ -1,0 +1,10 @@
+{
+  "id": "EV-ESP-001",
+  "claim": "The tested LoLin V3 blue onboard LED uses GPIO2/D4 and active-low output.",
+  "class": "C1",
+  "source": "docs/Knowledge_Base/BOARD_PROFILE.md",
+  "scope": "Tested physical board; LED behavior only",
+  "actual_board": "LoLin V3 NodeMCU; exact PCB/module revision not established",
+  "page_or_section": "Physically verified board facts",
+  "observed_at": "Historical report; exact date not retained"
+}

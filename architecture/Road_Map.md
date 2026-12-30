@@ -195,14 +195,25 @@ The GPIO/digital-input/UART reviews document prior source and validation. They a
 - Board identity and component data may remain C5 until exact inspection/schematics are provided.
 - A large multi-agent framework would add cost and coordination risk before state and validation foundations exist.
 
-## Recommended next milestone
+## Milestone 02 status
 
-**Milestone 02 — Live ESP8266 baseline and evidence state.**
+Completed:
 
-Before implementing CAEEA orchestration:
+- Repository and Git history audited.
+- Knowledge-base live index reconciled and historical duplication flagged.
+- Missing firmware artifacts documented; no blind restoration performed.
+- JSON schemas and example records created.
+- Deterministic core implemented and tested.
+- 11 core tests pass; six example records pass validation.
+- PlatformIO startup failure documented; no firmware build or physical claim made.
 
-1. Restore or formally inventory the ESP8266 source, `platformio.ini`, tests and test environments.
-2. Reconcile the `docs/Knowledge_Base/` move and stale repository links.
-3. Execute the actual host and PlatformIO tests where available.
-4. Produce machine-readable evidence, requirement and validation records for the GPIO reference workflow.
-5. Implement only the smallest deterministic task/context/validation core needed to support that workflow.
+## Recommended Milestone 03
+
+**Milestone 03 — Restored ESP8266 reference implementation and first executable workflow.**
+
+1. Restore the firmware source/configuration only from an identifiable trustworthy source, or create a minimal new baseline explicitly approved by the project owner.
+2. Repair or isolate the local PlatformIO toolchain compatibility issue.
+3. Add host tests and one PlatformIO environment for a GPIO reference task.
+4. Run and record actual build/test outputs, tool versions and RAM/Flash results.
+5. Promote the core into a small CLI entry point for classification, context, validation and state operations.
+6. Add a fixture for a real software build result and an explicit physical-validation not-run record.

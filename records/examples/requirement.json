@@ -1,0 +1,10 @@
+{
+  "id": "REQ-ESP-001",
+  "title": "Preserve evidence traceability for ESP8266 GPIO changes",
+  "description": "Every ESP8266 GPIO implementation decision shall identify C1-C5 evidence and validation scope.",
+  "status": "partially_verified",
+  "verification": ["source_review", "build", "physical_validation"],
+  "decision_ids": ["DEC-CORE-001"],
+  "implementation_refs": ["core/task_classifier.py", "core/record_validator.py"],
+  "evidence_ids": ["EV-ESP-001"]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/validation.schema.json",
+  "title": "CAEEA Validation Result",
+  "type": "object",
+  "required": ["id", "type", "status", "verification_level"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^VAL-[A-Z0-9]+-[0-9]{3}$"},
+    "type": {"enum": ["source_review", "host_test", "build", "static_analysis", "runtime_test", "physical_validation"]},
+    "status": {"enum": ["passed", "failed", "not-run", "inconclusive"]},
+    "verification_level": {"enum": ["V0", "V1", "V2", "V3"]},
+    "physical_claim": {"type": "boolean", "default": false},
+    "requirement_ids": {"type": "array", "items": {"type": "string"}},
+    "artifact": {"type": "string"},
+    "notes": {"type": "string"}
+  },
+  "allOf": [{"if": {"properties": {"physical_claim": {"const": true}}}, "then": {"properties": {"verification_level": {"const": "V3"}}}}],
+  "additionalProperties": true
+}

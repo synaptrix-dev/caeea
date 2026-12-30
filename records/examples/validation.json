@@ -1,0 +1,10 @@
+{
+  "id": "VAL-CORE-001",
+  "type": "host_test",
+  "status": "passed",
+  "verification_level": "V1",
+  "physical_claim": false,
+  "requirement_ids": ["REQ-ESP-001"],
+  "artifact": "tests/test_m02_core.py",
+  "notes": "11 unittest cases passed in Milestone 02. This is software verification only."
+}

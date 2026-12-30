@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/project_state.schema.json",
+  "title": "CAEEA Project State",
+  "type": "object",
+  "required": ["id", "status", "known_defects", "unresolved_issues"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^STATE-[A-Z0-9]+-[0-9]{3}$"},
+    "status": {"enum": ["active", "blocked", "complete", "archived"]},
+    "known_defects": {"type": "array", "items": {"type": "string"}},
+    "unresolved_issues": {"type": "array", "items": {"type": "string"}},
+    "validated_requirements": {"type": "array", "items": {"type": "string"}},
+    "validation_runs": {"type": "array", "items": {"type": "object"}},
+    "last_audit": {"type": "string"}
+  },
+  "additionalProperties": true
+}

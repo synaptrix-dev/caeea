@@ -155,3 +155,18 @@ The core records command, tool, environment, result and artifact hashes where pr
 7. Add cost accounting after provider usage fields are available.
 
 No framework should be created until the state machine, evidence model and validation gates are represented in small tested modules.
+
+## 10. Milestone 02 executable boundary
+
+The following components are implemented and provider-independent:
+
+- `core/task_classifier.py`: deterministic L0-L3, domain and R0-R3 classification.
+- `core/context_selector.py`: metadata/tag-driven document selection and missing-document reporting.
+- `core/validation_processor.py`: passed/failed/not-run/inconclusive normalization and V0-V3 separation.
+- `core/project_state.py`: lightweight state merging for defects and validations.
+- `core/record_validator.py`: standard-library JSON record/status/reference validation.
+- `schemas/`: initial JSON schemas for requirements, evidence, decisions, validation and project state.
+- `records/examples/`: traceable example records.
+- `knowledge/context_manifest.json`: local context metadata.
+
+No model provider, Copilot API, vector database, automatic model switching or autonomous multi-agent orchestration is implemented.

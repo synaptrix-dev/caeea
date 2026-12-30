@@ -1,0 +1,36 @@
+{
+  "documents": [
+    {
+      "path": "docs/Knowledge_Base/BOARD_PROFILE.md",
+      "tags": ["hardware", "firmware", "integration", "validation", "optimization"],
+      "evidence_scope": "C1-C5",
+      "always_include": true
+    },
+    {
+      "path": "docs/Knowledge_Base/GPIO_PIN_MAPPING.md",
+      "tags": ["hardware", "firmware", "gpio"],
+      "evidence_scope": "C1-C5"
+    },
+    {
+      "path": "docs/Knowledge_Base/HARDWARE_CONSTRAINTS.md",
+      "tags": ["hardware", "firmware", "integration", "optimization"],
+      "evidence_scope": "C1-C5"
+    },
+    {
+      "path": "docs/Knowledge_Base/PERIPHERAL_COMPATIBILITY.md",
+      "tags": ["hardware", "firmware", "integration", "uart", "spi", "i2c"],
+      "evidence_scope": "C1-C5"
+    },
+    {
+      "path": "docs/Knowledge_Base/DOCUMENT_INDEX.md",
+      "tags": ["hardware", "architecture", "requirements", "validation"],
+      "evidence_scope": "C3-C5"
+    },
+    {
+      "path": "VALIDATION.md",
+      "tags": ["validation", "integration", "firmware", "hardware", "requirements"],
+      "evidence_scope": "project policy",
+      "always_include": true
+    }
+  ]
+}

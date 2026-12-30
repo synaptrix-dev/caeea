@@ -1,0 +1,9 @@
+{
+  "id": "STATE-CAEEA-001",
+  "status": "blocked",
+  "known_defects": ["Live firmware source and PlatformIO configuration are unavailable", "Local PlatformIO package 4.3.4 fails startup with incompatible Click API"],
+  "unresolved_issues": ["Exact LoLin V3 PCB/module revision is C5", "Firmware source and tests are not recoverable from local history", "No physical hardware validation was performed"],
+  "validated_requirements": ["REQ-ESP-001"],
+  "validation_runs": [{"id": "VAL-CORE-001", "status": "passed", "verification_level": "V1", "physical_claim": false}],
+  "last_audit": "2026-12-30"
+}

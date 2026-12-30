@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/evidence.schema.json",
+  "title": "CAEEA Hardware Evidence",
+  "type": "object",
+  "required": ["id", "claim", "class", "source", "scope"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^EV-[A-Z0-9]+-[0-9]{3}$"},
+    "claim": {"type": "string", "minLength": 1},
+    "class": {"enum": ["C1", "C2", "C3", "C4", "C5"]},
+    "source": {"type": "string", "minLength": 1},
+    "scope": {"type": "string", "minLength": 1},
+    "actual_board": {"type": "string"},
+    "page_or_section": {"type": "string"},
+    "observed_at": {"type": "string"}
+  },
+  "allOf": [{"if": {"properties": {"class": {"const": "C1"}}}, "then": {"required": ["actual_board"]}}],
+  "additionalProperties": true
+}

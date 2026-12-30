@@ -79,3 +79,13 @@
 **Rationale:** Copilot credits, hidden context overhead and third-party API billing are not directly comparable.
 
 **Consequences:** Initial policies optimize context and local execution; they do not promise precise global cost optimization.
+
+## ADR-009: Implement Milestone 02 core with Python standard library
+
+**Status:** Accepted
+
+**Decision:** Implement task classification, context selection, validation processing and project-state merging with Python 3 standard-library modules. JSON is the initial record format.
+
+**Rationale:** The initial use cases are deterministic and do not justify a database, vector index or third-party framework.
+
+**Consequences:** Provider independence is established for the initial core. A future CLI or adapter can reuse the modules without importing Copilot APIs.

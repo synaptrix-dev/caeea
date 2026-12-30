@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/decision.schema.json",
+  "title": "CAEEA Engineering Decision",
+  "type": "object",
+  "required": ["id", "title", "status", "rationale"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^DEC-[A-Z0-9]+-[0-9]{3}$"},
+    "title": {"type": "string", "minLength": 1},
+    "status": {"enum": ["proposed", "accepted", "superseded", "rejected"]},
+    "rationale": {"type": "string", "minLength": 1},
+    "requirement_ids": {"type": "array", "items": {"type": "string"}},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}},
+    "consequences": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}
