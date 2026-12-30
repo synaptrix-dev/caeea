@@ -1,0 +1,81 @@
+# Architectural Decisions
+
+## ADR-001: Preserve Copilot configuration as the initial adapter
+
+**Status:** Accepted
+
+**Decision:** Keep the repository-local and global firmware agent/instructions as the first platform adapter configuration. They remain responsible for VS Code/Copilot-specific prompt loading and tool usage.
+
+**Rationale:** This is the installed environment and provides immediate value. It is small and reversible.
+
+**Consequences:** Copilot-specific behavior must not become the dependency boundary of CAEEA core logic.
+
+## ADR-002: Split the platform-independent core from AI and IDE adapters
+
+**Status:** Accepted
+
+**Decision:** Implement provider-neutral core contracts for task state, specialist requests, tool calls, context, validation and cost records. GitHub Copilot and model-provider APIs remain outside the core.
+
+**Rationale:** Platform and provider independence cannot be achieved when orchestration logic depends directly on chat or API SDK behavior.
+
+**Consequences:** Initial work should be interfaces plus a deterministic workflow, not an immediate standalone runtime.
+
+## ADR-003: Use bounded specialists, not a large autonomous agent mesh
+
+**Status:** Accepted
+
+**Decision:** Represent requirements, system, hardware, PCB, firmware, integration, test and optimization as explicit specialist boundaries. Start with one or two specialists for the ESP8266 reference project.
+
+**Rationale:** Specialist isolation improves testability and context control without premature inter-agent communication.
+
+**Consequences:** Do not add autonomous multi-agent debate, self-replicating agents or background agents until deterministic orchestration has proven useful.
+
+## ADR-004: Keep evidence in versioned project and knowledge records
+
+**Status:** Accepted
+
+**Decision:** Preserve C1–C5 hardware evidence, source/revision/page metadata and requirement/validation traceability in persistent records.
+
+**Rationale:** Evidence is an engineering invariant and must survive model/provider changes.
+
+**Consequences:** Markdown is the initial format; machine-readable JSON records can be added only when automation needs structured querying.
+
+## ADR-005: Use lightweight local-first execution
+
+**Status:** Accepted
+
+**Decision:** Prefer deterministic local tools and source/test/build operations for task execution. AI is used for synthesis, diagnosis and planning, not repeated deterministic work.
+
+**Rationale:** Builds, tests and calculations are cheaper and more reliable outside model context.
+
+**Consequences:** Tool results and commands become validation evidence rather than model assertions.
+
+## ADR-006: Verification layers remain distinct
+
+**Status:** Accepted
+
+**Decision:** Track source review, host/software tests, compilation, runtime/simulation and physical hardware as separate verification levels.
+
+**Rationale:** Compilation and host tests do not prove electrical or board behavior.
+
+**Consequences:** Quality gates must explicitly name the evidence level and cannot promote C4/C5 results to C1.
+
+## ADR-007: Initial roadmap excludes firmware implementation changes
+
+**Status:** Accepted
+
+**Decision:** Milestone 01 audits and documents; it does not modify working firmware or restore missing source artifacts.
+
+**Rationale:** The live repository is in an uncertain move state and contains planning evidence but no confirmed implementation baseline.
+
+**Consequences:** Milestone 02 must establish the source baseline before executable orchestration.
+
+## ADR-008: Cost accounting is observational until provider usage is exposed
+
+**Status:** Accepted
+
+**Decision:** Record model/task execution metadata and provider-reported usage if available. Do not claim exact credit or currency cost without authoritative pricing and usage data.
+
+**Rationale:** Copilot credits, hidden context overhead and third-party API billing are not directly comparable.
+
+**Consequences:** Initial policies optimize context and local execution; they do not promise precise global cost optimization.

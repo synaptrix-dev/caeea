@@ -1,0 +1,103 @@
+# CAEEA Validation Policy
+
+## 1. Verification ladder
+
+CAEEA distinguishes four verification levels. A project record must state the highest level actually achieved for each claim.
+
+| Level | Meaning | Example evidence |
+|---|---|---|
+| V0 — Source review | Code/docs/configuration inspected | file/diff review, static source facts |
+| V1 — Automated software | Determinable by build/test/static analysis | host test, compiler, unit test, memory report |
+| V2 — Runtime/simulation | Software behavior exercised without physical hardware | emulator, simulation, instrumented runtime |
+| V3 — Physical validation | Actual board/system measured or operated | upload, oscilloscope, DMM, communication peer, bench test |
+
+Compilation is V1, not V3. Successful upload is V3 only for behavior actually observed. An uploaded binary that does not have a measured result does not prove full firmware behavior.
+
+## 2. Hardware evidence
+
+Hardware claims use C1–C5 evidence:
+
+- **C1:** directly physically tested on the named actual board and behavior.
+- **C2:** exact matching board schematic for the exact PCB/module revision.
+- **C3:** official Espressif MCU/module datasheet or technical reference.
+- **C4:** PlatformIO/framework/build/configuration-derived evidence.
+- **C5:** unverified, assumed or not established.
+
+C1 is scoped to the tested board and behavior. C1 evidence for the blue LED does not prove GPIO0 boot circuits or ADC divider values.
+
+## 3. Requirement verification
+
+Each requirement should include:
+
+- stable requirement ID;
+- normal and edge behavior;
+- target hardware/board scope;
+- evidence class needed for approval;
+- verification procedure;
+- result and artifact link;
+- unresolved risks.
+
+Status values: `unverified`, `partially_verified`, `verified`, `blocked` and `not_applicable`. “Compiled” is not an approved verification result unless the requirement is defined at the compile/build level.
+
+## 4. Engineering risk classification
+
+- **R0 — Informational:** no implementation or hardware consequence.
+- **R1 — Reversible software:** local change with host/build validation.
+- **R2 — Hardware-facing software:** pin/peripheral/boot or electrical behavior that could affect a board.
+- **R3 — Safety/equipment/uncertain hardware:** unknown board identity, power, protection, actuation or destructive risk.
+
+R2 requires targeted source/build evidence and hardware review. R3 requires C1/C2/C3 evidence appropriate to the hazard and explicit human approval; AI cannot make the physical test occur.
+
+## 5. Local build and test gate
+
+Before calling a firmware change complete:
+
+1. Confirm the actual target environment and source filter.
+2. Run the relevant build environment.
+3. Run host/unit tests independently from the build where available.
+4. Inspect warnings and compiler diagnostics.
+5. Inspect RAM/flash reports and compare against the baseline.
+6. Save command, environment versions and result.
+7. Report unresolved runtime/physical gaps.
+
+A successful build is never described as a hardware success.
+
+## 6. Static and source gate
+
+Review:
+
+- pin/pull/alternate-function conflicts;
+- boot straps and flash-reserved pins;
+- interrupts, concurrency and ISR scope;
+- blocking behavior and memory allocation;
+- integer, buffer and state-machine bounds;
+- error and timeout handling;
+- documentation/evidence consistency.
+
+Static findings remain V0/V1 until runtime or physical verification makes the relevant claim testable.
+
+## 7. Physical validation gate
+
+A physical validation record must identify:
+
+- exact board/module/PCB markings or lack thereof;
+- firmware/configuration and build ID;
+- measured pins/signals and equipment;
+- test setup, safety limits and operator;
+- observed result, pass/fail and artifact;
+- remaining uncertainty.
+
+Upload capability, serial access or MCP configuration is not evidence that the hardware test was performed.
+
+## 8. Acceptance rule
+
+A task is complete only when its lifecycle deliverable is traced to requirements and the highest relevant verification level is reported accurately. Unknown evidence remains `blocked` or `unverified` even if implementation code was produced.
+
+## 9. Milestone 01 validation result
+
+- Repository structure and live working state: source review completed.
+- Existing GitHub agent/instruction parity: source review completed.
+- Knowledge-base evidence and review records: source review completed.
+- Prior build and physical claims: not reproduced because live source/configuration are absent.
+- Automated builds/tests: not executed in this milestone.
+- Physical hardware validation: not performed in this milestone.

@@ -1,6 +1,16 @@
+# CAEEA
 
-# Embedded Engineering Knowledge Base
+## Cost-Aware Embedded Engineering Agent
 
-The maintained embedded hardware and software documentation is in [Knowledge_Base/](Knowledge_Base/README.md).
+Architecture direction established
+AI environment
 
-For ESP8266 references, start with the [Knowledge_Base document index](Knowledge_Base/DOCUMENT_INDEX.md). It distinguishes the ESP8266 Technical Reference from the MCU datasheet and tracks the NodeMCU schematic, missing errata, evidence status, and source revisions.
+Hybrid: GitHub Copilot initially → independent agent framework eventually.
+
+### Engineering scope
+
+Complete embedded product lifecycle: requirements, hardware architecture, component selection, circuit design, PCB, firmware, integration, testing, debugging, optimization and deployment.
+
+### Primary objective
+
+An evidence-driven engineering agent that minimizes unnecessary AI expenditure without compromising engineering quality

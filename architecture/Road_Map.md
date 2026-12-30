@@ -1,0 +1,208 @@
+# CAEEA Implementation Roadmap
+
+## Baseline status
+
+Milestone 01 has audited the repository and established architectural policies. It did not add firmware or runtime framework code.
+
+### Existing capabilities
+
+- GitHub Copilot firmware agent and Engineering Project Standards instructions.
+- ESP8266 board, GPIO, peripheral, constraint and document-index knowledge.
+- C1–C5 evidence classifications and detailed physical/build/source distinctions.
+- Prior engineering review records for GPIO, digital input and UART.
+- Initial architectural proposal and target structure notes.
+- VS Code MCP configuration entries for GitHub and Playwright.
+
+### Missing capabilities
+
+- Live firmware/source/build/test files and reproducible build baseline.
+- Provider-neutral core orchestration and typed specialist contracts.
+- Machine-readable project state, requirements and validation records.
+- Context index and deterministic retrieval.
+- Model/provider adapters and tool registry.
+- Cost measurement and provider usage ingestion.
+- Independent build/test validation automation.
+- PCB, circuit/component, integration and lifecycle specialist workflows.
+
+### Known historical evidence
+
+The GPIO/digital-input/UART reviews document prior source and validation. They are not proof that those source files currently exist or that builds remain reproducible. Only verified live repository content and newly executed tests may be claimed in future status records.
+
+## Phase 0 — Repository baseline and cleanup
+
+**Purpose:** establish an intentional working tree before implementation.
+
+**Work:**
+
+- Decide whether `Knowledge_Base/` remains under `docs/Knowledge_Base/`; preserve Git move history and update stale links.
+- Restore or intentionally document the absence of firmware/config/test files.
+- Reconcile global and repository Copilot instruction copies; keep only one authoritative source of shared standards.
+- Add or update root README and repository inventory.
+- Preserve existing untracked architecture proposals and existing user changes.
+
+**Dependencies:** repository owner decision on move, source recovery where applicable.
+
+**Acceptance:**
+
+- Git working-tree state is explainable and intentional.
+- README and instruction paths resolve.
+- Live source/config/test inventory is recorded in `PROJECT_STATE.md`.
+- No existing working firmware is modified or overwritten.
+
+## Phase 1 — Evidence and state foundation
+
+**Purpose:** create machine-readable engineering state without heavy infrastructure.
+
+**Work:**
+
+- Define small JSON/Markdown schemas for requirements, decisions, evidence, defects and validation runs.
+- Add ESP8266 project-state data derived from the existing knowledge base.
+- Implement a repository scanner that inventories requirements, sources and validation records.
+- Define task and evidence data types in a small core package.
+
+**Dependencies:** stable repository paths and evidence scheme.
+
+**Acceptance:**
+
+- Every hardware fact in a sample task can carry C1–C5 metadata and source.
+- Every validation record names V0–V3 level and artifact/result.
+- Unit tests cover record parsing and evidence scope.
+
+## Phase 2 — Deterministic task engine
+
+**Purpose:** classify and route work before model invocation.
+
+**Work:**
+
+- Implement L0–L3 task classification using explicit rules.
+- Implement R0–R3 engineering risk classification.
+- Implement workflow definitions and specialist selection.
+- Add quality gates and escalation for missing requirements/evidence.
+- Add a provider-neutral task/state interface.
+
+**Dependencies:** project-state/evidence schemas.
+
+**Acceptance:**
+
+- Representative lookup, firmware, cross-cutting and hardware-risk tasks produce stable classifications and routes.
+- Unsafe/high-consequence tasks stop or require review instead of guessing.
+- Host tests cover routing and escalation.
+
+## Phase 3 — Context and knowledge intelligence
+
+**Purpose:** reduce context while preserving traceability.
+
+**Work:**
+
+- Build a lightweight local index for project files and knowledge documents.
+- Support exact document/page/source filtering.
+- Implement task-specific context ranking with evidence and scope metadata.
+- Record the selected context and any excluded high-risk information.
+
+**Dependencies:** deterministic task engine and stable knowledge location.
+
+**Acceptance:**
+
+- Sample tasks retrieve relevant files and evidence without whole-repository context.
+- A board-specific task retrieves board/pin constraints before peripheral implementation.
+- Context selection output is reproducible and testable.
+
+## Phase 4 — Adapter and specialist baseline
+
+**Purpose:** integrate the current environment and one real engineering workflow.
+
+**Work:**
+
+- Add provider-neutral model and tool interfaces.
+- Add a VS Code/Copilot adapter.
+- Add a firmware specialist workflow for ESP8266 GPIO as the reference implementation.
+- Keep an independent local execution adapter for build/test commands.
+
+**Dependencies:** provider/tool capability discovery, existing source baseline.
+
+**Acceptance:**
+
+- Core logic executes in tests without Copilot or VS Code.
+- Copilot adapter only translates platform operations.
+- ESP8266 GPIO task retrieves evidence, executes validation and returns accurate V0/V1/V3 status.
+
+## Phase 5 — Validation and cost observability
+
+**Purpose:** integrate quality gates and transparent cost measurement.
+
+**Work:**
+
+- Add build/test result parsers and validation artifacts.
+- Add memory report and warning tracking.
+- Add provider-usage fields if the provider/model adapter exposes them.
+- Add local wall-time/tool-call records.
+- Add cost uncertainty reporting; do not infer hidden billing.
+
+**Dependencies:** adapter interfaces and provider usage support.
+
+**Acceptance:**
+
+- One end-to-end task has source, build/test and cost records where available.
+- Missing provider usage is marked unknown, not zero or estimated as exact currency.
+- Validation cannot promote source/build evidence to physical evidence.
+
+## Phase 6 — Lifecycle expansion
+
+**Purpose:** extend from ESP8266 firmware to the complete engineering lifecycle.
+
+**Work:**
+
+- Add requirements/system architecture specialist.
+- Add hardware/component and schematic/PCB specialist boundaries.
+- Add integration, test and optimization specialists.
+- Add external design-tool adapters only for tools with confirmed capabilities.
+- Add EDA/PCB import/export and BOM workflows only after evidence formats are defined.
+
+**Dependencies:** stable core/state schemas and at least one proven specialist workflow.
+
+**Acceptance:**
+
+- A single project can carry requirements through firmware and validation records.
+- Specialist outputs are typed, traceable and reviewed.
+- EDA/manufacturer integrations remain optional adapters.
+
+## Phase 7 — Independent runtime and benchmarks
+
+**Purpose:** prove platform/model independence.
+
+**Work:**
+
+- Add a CLI/runtime entry point.
+- Add at least one second model adapter when supported by provider APIs and credentials.
+- Add benchmark tasks with engineering quality, cost and context measurements.
+- Compare against the original Copilot workflow only using reproducible tasks.
+
+**Dependencies:** stable core contracts and usage data from providers.
+
+**Acceptance:**
+
+- Core tasks run outside VS Code/Copilot.
+- Results are comparable for quality and validation, not just model output.
+- Unsupported integrations and exact cost remain explicitly unavailable.
+
+## Risks and limitations
+
+- GitHub Copilot capabilities and MCP tools may vary by environment and authorization.
+- Provider APIs do not necessarily expose exact credit, hidden context or internal routing cost.
+- A successful build or host test cannot prove board behavior.
+- Physical upload, measurement and external signal testing require human/hardware access.
+- EDA/PCB, manufacturing and component distributor APIs may be unavailable or changing.
+- Board identity and component data may remain C5 until exact inspection/schematics are provided.
+- A large multi-agent framework would add cost and coordination risk before state and validation foundations exist.
+
+## Recommended next milestone
+
+**Milestone 02 — Live ESP8266 baseline and evidence state.**
+
+Before implementing CAEEA orchestration:
+
+1. Restore or formally inventory the ESP8266 source, `platformio.ini`, tests and test environments.
+2. Reconcile the `docs/Knowledge_Base/` move and stale repository links.
+3. Execute the actual host and PlatformIO tests where available.
+4. Produce machine-readable evidence, requirement and validation records for the GPIO reference workflow.
+5. Implement only the smallest deterministic task/context/validation core needed to support that workflow.

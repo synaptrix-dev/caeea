@@ -1,0 +1,61 @@
+# CAEEA Project State
+
+Last audited: 2026-12-30
+
+## Repository status
+
+- Branch: `main`, tracking `origin/main`.
+- Initial commit: `f33c889` (`Initial commit`).
+- Live working tree contains `docs/`, `architecture/` and `.github/` additions/moves.
+- Git reports the original `Knowledge_Base/` and `README.md` as deleted and `docs/` plus new architecture files as untracked. This indicates a directory move/reorganization, not completed architecture implementation.
+- Do not silently resolve these moves or overwrite existing user changes during later milestones.
+
+## Existing capabilities
+
+| Area | Evidence | Current status |
+|---|---|---|
+| Copilot firmware agent | `.github/agents/Embedded-Firmware-Engineer.agent.md` | Present; broad embedded role but ESP8266 knowledge base path is outdated (`docs/Knowledge_Base` vs repo context) and no proven runtime implementation |
+| Engineering instructions | `.github/instructions/Engineering Project Standards.instructions.md` | Present; matches global copy except final newline |
+| Global Copilot agent/instructions | VS Code User `prompts/` | Identical firmware agent; instruction copy differs only by final newline |
+| Hardware evidence policy | `docs/Knowledge_Base/README.md` and board/profile docs | Present; C1–C5 scheme is strong and clearly separates chip/board/config facts |
+| ESP8266 board profile | `docs/Knowledge_Base/BOARD_PROFILE.md` | Present; exact board/PCB/module revision remain C5 |
+| ESP8266 pin mapping | `docs/Knowledge_Base/GPIO_PIN_MAPPING.md` | Present; boot, flash and peripheral conflicts documented |
+| Peripheral knowledge | Multiple reference/review files | Present for GPIO, digital input and UART |
+| Engineering review records | GPIO/digital-input/UART review documents | Present; clearly distinguish host, build and physical validation |
+| Architecture proposals | `architecture/proposal.md`, `repo_structure.md`, `Road_Map.md` | Present as planning proposals only |
+| MCP environment | VS Code `mcp.json` | GitHub and Playwright MCP entries configured; availability or successful authorization is not established by this repository audit |
+
+## Missing or unverified capabilities
+
+- No live `platformio.ini`, `src/`, `include/`, `lib/`, `test/` or `boards/` directories were found.
+- No active build/test result can be reproduced from the live working tree alone.
+- Review documents refer to GPIO/digital-input/UART source and host suites that are absent from the live tree.
+- No C1 evidence exists for UART, digital input or exact LoLin board identity beyond the previously documented onboard LED test.
+- No exact C2 schematic, ESP8266EX errata sheet or exact LoLin V3 PCB/module revision was found.
+- No CAEEA core, state schema, classifier, specialist module or model adapter exists.
+- No cost ledger or provider usage integration exists.
+- No machine-readable requirements or verification traceability exists.
+- No independent validation runner exists.
+
+## Hardware project baseline
+
+- Target: ESP8266 NodeMCU V3 LoLin, Arduino ESP8266, PlatformIO `nodemcuv2`.
+- Blue onboard LED D4/GPIO2 active-low behavior: C1 for the tested board.
+- D1/GPIO5, D2/GPIO4, UART0 and other mappings: C3/C4 evidence; external and board behavior require C1/C2 as applicable.
+- Exact PCB/module revision, flash part, regulator, LED resistor, pulls and ADC divider: C5 until verified.
+
+## Immediate baseline decisions
+
+- Preserve `.github/agents/` and instructions as initial Copilot adapter artifacts.
+- Preserve `docs/Knowledge_Base/` as the current evidence source, with later migration to a neutral knowledge domain if needed.
+- Do not restore or implement firmware as part of this milestone.
+- Resolve the knowledge-base move and stale instructions only in a separately accepted repository update.
+- Treat all prior build metrics as historical until reproduced from live source/configuration.
+
+## Known working-state risks
+
+- Directory move may make repository instructions, README links and review links stale.
+- Broad agent instructions duplicate global configuration and can drift.
+- The architecture proposal includes a large target tree that could encourage premature abstraction.
+- The evidence scheme is strong but not backed by machine-readable records or automated enforcement.
+- MCP availability is environment configuration, not proof of tool behavior or permission.

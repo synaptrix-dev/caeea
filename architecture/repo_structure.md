@@ -1,4 +1,7 @@
-This is going to be long term project structure 
+
+We should evolve the existing repository without destroying the work already completed.
+
+I recommend this target structure:
 
 CAEEA/
 │
@@ -75,3 +78,5 @@ CAEEA/
 ├── COST_POLICY.md
 ├── README.md
 └── CHANGELOG.md
+
+This is a proposed destination, not a requirement to create all these directories in the first implementation.
