@@ -195,3 +195,27 @@ Milestone 04 adds controlled local execution adapters:
 - PlatformIO is isolated in `.venv` with PlatformIO Core 6.2.0.
 
 Execution records remain `V0` or `V1` unless a human-confirmed `V3` physical-intake record is supplied. Host tests and static analysis never imply hardware validation.
+
+## 13. Milestone 05 reproducible ESP8266 reference
+
+The M05 boundary is `reference/esp8266-gpio/`, not the historical firmware project. It contains:
+
+- A valid `nodemcuv2` PlatformIO configuration.
+- An active-low GPIO2/D4 LED application.
+- A firmware-independent C++11 host test.
+- Cppcheck-compatible C/C++ source.
+- A valid build, negative invalid-board build and pending physical intake.
+
+The generated M05 report is traceable to requirement, decision, implementation, build, host, static and physical-validation records.
+
+## 14. Milestone 06 provider-neutral model and specialist foundation
+
+Milestone 06 adds an optional provider-neutral orchestration layer:
+
+- `core/model_provider.py` and mock provider
+- `core/model_orchestrator.py` with L0-L3 reasoning policy
+- `core/context_budget.py` for duplicate removal and context limits
+- `core/specialist_contracts.py` and contract JSON
+- `core/usage_records.py` for observable usage only
+
+The existing deterministic workflow remains the default. AI output is advisory and cannot replace build, test or human physical validation.

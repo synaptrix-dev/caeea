@@ -1,0 +1,18 @@
+{
+  "id": "USE-000000000001",
+  "task_id": "TASK-M06-MOCK-001",
+  "provider": "mock",
+  "model": "mock-light",
+  "status": "passed",
+  "context_size_estimate": {"item_count": 1, "estimated_chars": 100, "estimated_tokens_rough": 25},
+  "input_tokens": null,
+  "output_tokens": null,
+  "credits": null,
+  "estimated_cost": null,
+  "execution_time_seconds": 0.000001,
+  "correction_cycles": 0,
+  "accepted_engineering_outcome": false,
+  "validation_quality": "unvalidated",
+  "provider_usage_observable": false,
+  "recorded_at": "2026-12-30T00:00:00+00:00"
+}

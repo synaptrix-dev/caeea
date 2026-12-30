@@ -1,0 +1,9 @@
+{
+  "id": "EV-M05-BOARD-001",
+  "claim": "The exact PCB revision and ESP module revision for the ESP8266 NodeMCU V3 reference board remain unidentified.",
+  "class": "C5",
+  "source": "docs/Knowledge_Base/BOARD_PROFILE.md",
+  "scope": "Exact physical board, PCB and fitted module identity",
+  "page_or_section": "Physical board identity and unknown board-level facts",
+  "observed_at": "2026-12-30"
+}

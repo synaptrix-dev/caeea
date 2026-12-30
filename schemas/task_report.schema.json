@@ -22,7 +22,8 @@
     "physical_validation_performed": {"type": "boolean"},
     "status": {"enum": ["planned", "passed", "failed", "blocked", "inconclusive"]},
     "acceptance_status": {"enum": ["unverified", "partially_verified", "verified", "blocked"]},
-    "model_integration": {"const": "out_of_scope"},
+    "model_integration": {"enum": ["out_of_scope", "provider-neutral-foundation"]},
+    "model_response": {"type": ["object", "null"]},
     "engineering_steps": {"type": "array", "items": {"type": "string"}},
     "acceptance_criteria": {"type": "array", "items": {"type": "string"}}
   },

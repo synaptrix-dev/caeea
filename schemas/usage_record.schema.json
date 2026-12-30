@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/usage_record.schema.json",
+  "title": "CAEEA Observable Model Usage Record",
+  "type": "object",
+  "required": ["id", "provider", "model", "status", "provider_usage_observable", "recorded_at"],
+  "properties": {
+    "id": {"pattern": "^USE-[A-F0-9]{12}$", "type": "string"},
+    "task_id": {"type": ["string", "null"]},
+    "provider": {"type": ["string", "null"]},
+    "model": {"type": ["string", "null"]},
+    "status": {"type": "string"},
+    "context_size_estimate": {"type": ["object", "null"]},
+    "input_tokens": {"type": ["integer", "null"]},
+    "output_tokens": {"type": ["integer", "null"]},
+    "credits": {"type": ["number", "null"]},
+    "estimated_cost": {"type": ["number", "null"]},
+    "execution_time_seconds": {"type": ["number", "null"]},
+    "correction_cycles": {"type": "integer", "minimum": 0},
+    "accepted_engineering_outcome": {"type": "boolean"},
+    "validation_quality": {"enum": ["unvalidated", "accepted", "rejected", "needs_review"]},
+    "provider_usage_observable": {"type": "boolean"},
+    "recorded_at": {"type": "string"}
+  },
+  "additionalProperties": true
+}

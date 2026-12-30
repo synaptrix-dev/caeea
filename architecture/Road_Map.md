@@ -249,3 +249,47 @@ Completed:
 3. Capture memory reports and compiler diagnostics.
 4. Conduct a human-controlled GPIO hardware test with board revision and supporting evidence.
 5. Promote only that confirmed hardware behavior to C1 evidence.
+
+## Milestone 05 status
+
+Completed:
+
+- Isolated ESP8266 NodeMCU `nodemcuv2` PlatformIO reference project.
+- Real successful PlatformIO build with RAM/Flash evidence.
+- Intentional invalid-board build with exit-code and failure capture.
+- Firmware-independent C++11 LED policy host test.
+- Cppcheck static analysis against actual C/C++ source.
+- Human-controlled pending physical-validation intake.
+- End-to-end M05 CLI workflow report.
+
+## Recommended Milestone 06
+
+**Milestone 06 — Physical validation and deployment evidence.**
+
+1. Identify exact board, PCB and module revision from physical markings or matching schematic.
+2. Upload the isolated reference firmware through a controlled tool if hardware is available.
+3. Observe GPIO2/D4 LED behavior and record human-confirmed supporting evidence.
+4. Promote only that actual board behavior to C1 evidence.
+5. Add deployment/release or target-environment validation only after hardware acceptance.
+
+## Milestone 06 status
+
+Completed:
+
+- Provider-neutral model request and provider adapter interfaces.
+- Deterministic mock provider.
+- L0-L3 cost-aware reasoning policy.
+- Context duplicate elimination and character-budget enforcement.
+- Seven specialist contracts and coordination rules.
+- Structured usage and cost observation records with unknown values preserved.
+- Timeout and provider-failure handling.
+
+## Recommended Milestone 07
+
+**Milestone 07 — Verified specialist workflows and provider adapters.**
+
+1. Integrate one provider only after confirming supported API, usage and timeout capabilities.
+2. Implement a firmware or test specialist against a small real workflow.
+3. Add model-output review against deterministic validation.
+4. Add correction-cycle and accepted-outcome recording.
+5. Benchmark context budgets and model tiers without claiming exact provider costs unless exposed.

@@ -1,0 +1,9 @@
+{
+  "id": "EV-M05-BUILD-001",
+  "claim": "The isolated ESP8266 reference project compiled successfully for PlatformIO nodemcuv2 target.",
+  "class": "C4",
+  "source": "records/executions/esp8266-gpio-build.json",
+  "scope": "Build target and compiler/framework result; not fitted-board proof",
+  "page_or_section": "PlatformIO output",
+  "observed_at": "2026-12-30"
+}

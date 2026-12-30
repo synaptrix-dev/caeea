@@ -1,0 +1,29 @@
+{
+  "id": "WF-ESP8266-M05-001",
+  "task": "Demonstrate an end-to-end reproducible ESP8266 GPIO engineering workflow with build, host test, static analysis and pending physical validation",
+  "requirement_ids": ["REQ-M05-ESP8266-001"],
+  "decision_ids": ["DEC-M05-001"],
+  "evidence_ids": ["EV-M05-BUILD-001", "EV-M05-BOARD-001"],
+  "known_defects": [],
+  "unresolved_issues": [
+    "No physical board upload or measurement was performed",
+    "Exact PCB/module revision remains C5",
+    "The old firmware project was not restored or modified"
+  ],
+  "engineering_steps": [
+    "Review board and GPIO constraints",
+    "Build the isolated nodemcuv2 reference project",
+    "Compile and run the firmware-independent LED policy host test",
+    "Run Cppcheck against actual C/C++ source",
+    "Execute an intentionally invalid board build and verify failure",
+    "Create a physical-validation intake record for human-confirmed upload and observation",
+    "Generate a traceable report without promoting V1 evidence to C1/V3"
+  ],
+  "acceptance_criteria": [
+    "Valid build evidence is reproducible",
+    "Host and static tests remain V1",
+    "Invalid build failure is observable",
+    "Physical evidence remains pending until human confirmation",
+    "Final report links requirement, implementation, tests and evidence"
+  ]
+}

@@ -27,6 +27,11 @@ from core.hardware_intake import (
     read_hardware_intake,
     write_hardware_intake,
 )
+from core.model_provider import MockProvider
+from core.model_orchestrator import ModelOrchestrator
+from core.context_budget import enforce_context_budget, estimate_context_size
+from core.context_selector import select_context_with_budget
+from core.specialist_contracts import SPECIALISTS, get_specialist, validate_specialist_request
 
 
 def print_json(value: dict) -> None:
@@ -51,12 +56,13 @@ def build_parser() -> argparse.ArgumentParser:
     workflow.add_argument("--output", type=Path, help="Write structured report JSON")
 
     reference = subparsers.add_parser("reference", help="Run a reference engineering workflow")
-    reference.add_argument("name", choices=["esp8266-gpio"], help="Reference workflow name")
+    reference.add_argument("name", choices=["esp8266-gpio", "esp8266-m05"], help="Reference workflow name")
     reference.add_argument("--output", type=Path, help="Write structured report JSON")
 
     build = subparsers.add_parser("execute-build", help="Execute a controlled PlatformIO build")
     build.add_argument("--environment", help="PlatformIO environment name")
     build.add_argument("--project", type=Path, default=ROOT, help="PlatformIO project directory")
+    build.add_argument("--config", type=Path, help="PlatformIO configuration file")
     build.add_argument("--output", type=Path, help="Write execution result JSON")
 
     test = subparsers.add_parser("execute-test", help="Execute host-side tests")
@@ -84,6 +90,21 @@ def build_parser() -> argparse.ArgumentParser:
     confirm.add_argument("--outcome", choices=["passed", "failed", "inconclusive"], required=True)
     confirm.add_argument("--evidence", nargs="+", required=True)
 
+    model_plan = subparsers.add_parser("model-plan", help="Plan the least-cost supported reasoning policy")
+    model_plan.add_argument("task", help="Engineering task text")
+
+    model_run = subparsers.add_parser("model-run", help="Run a task through the deterministic mock provider")
+    model_run.add_argument("task", help="Engineering task text")
+    model_run.add_argument("--specialist", choices=sorted(SPECIALISTS), default="system_architect")
+    model_run.add_argument("--timeout", type=int, default=30)
+
+    context_budget = subparsers.add_parser("context-budget", help="Estimate and enforce context size")
+    context_budget.add_argument("task", help="Engineering task text")
+    context_budget.add_argument("--max-chars", type=int, default=20000)
+
+    specialists = subparsers.add_parser("specialists", help="List specialist contracts")
+    specialists.add_argument("name", nargs="?", choices=sorted(SPECIALISTS))
+
     return parser
 
 
@@ -101,9 +122,41 @@ def main() -> int:
             print_json(select_context(classification, ROOT))
             return 0
 
+        if args.command == "model-plan":
+            classification = classify_task(args.task)
+            orchestrator = ModelOrchestrator(MockProvider(), timeout_seconds=30)
+            print_json({"classification": classification, "plan": orchestrator.plan(classification)})
+            return 0
+
+        if args.command == "model-run":
+            classification = classify_task(args.task)
+            selected = select_context(classification, ROOT)
+            context_paths = [item["path"] for item in selected["selected"]]
+            orchestrator = ModelOrchestrator(MockProvider(), timeout_seconds=args.timeout)
+            print_json(orchestrator.execute(args.task, context_paths, args.specialist, classification))
+            return 0
+
+        if args.command == "context-budget":
+            classification = classify_task(args.task)
+            print_json(select_context_with_budget(classification, ROOT, args.max_chars))
+            return 0
+
+        if args.command == "specialists":
+            if args.name:
+                print_json({"name": args.name, **get_specialist(args.name)})
+            else:
+                print_json({name: get_specialist(name) for name in sorted(SPECIALISTS)})
+            return 0
+
         if args.command == "execute-build":
             project = args.project.resolve()
             configs = list(project.glob("platformio*.ini"))
+            if args.config:
+                selected_config = args.config.resolve()
+                if not selected_config.is_file():
+                    configs = []
+                else:
+                    configs = [selected_config]
             if not configs:
                 result = {
                     "status": "not-run", "exit_code": None, "command": [], "stdout": "",
@@ -113,7 +166,9 @@ def main() -> int:
                 }
             else:
                 pio = ROOT / ".venv" / "bin" / "platformio"
-                command = [str(pio), "run"]
+                command = [str(pio), "run", "-d", str(project)]
+                if args.config:
+                    command += ["-c", str(args.config.resolve())]
                 if args.environment:
                     command += ["-e", args.environment]
                 result = interpret_platformio(run_command(command, project))
@@ -149,7 +204,7 @@ def main() -> int:
             elif not source_files:
                 result = {"status": "not-run", "exit_code": None, "command": [], "stdout": "", "stderr": "No C/C++ source files found", "duration_seconds": 0.0, "tool": "cppcheck", "verification_level": "V1", "physical_claim": False, "warnings": []}
             else:
-                command = ["cppcheck", "--enable=warning,style,performance,portability", "--error-exitcode=1"] + source_files
+                command = ["cppcheck", "--language=c++", "--std=c++11", "--enable=warning,style,performance,portability", "--error-exitcode=1"] + source_files
                 result = interpret_static_analysis(run_command(command, ROOT))
             output = args.output.resolve() if args.output else ROOT / "records" / "executions" / "static-analysis.json"
             write_execution_result(result, output)
@@ -180,10 +235,16 @@ def main() -> int:
                 state_path=args.state.resolve() if args.state else None,
             )
         elif args.command == "reference":
-            workflow_path = ROOT / "workflows" / "esp8266_gpio.json"
-            validations_path = ROOT / "records" / "examples" / "esp8266_gpio_validations.json"
-            state_path = ROOT / "records" / "examples" / "project_state.json"
-            workflow_text = "ESP8266 GPIO engineering reference workflow"
+            if args.name == "esp8266-m05":
+                workflow_path = ROOT / "workflows" / "esp8266_m05.json"
+                validations_path = ROOT / "records" / "examples" / "esp8266_m05_validations.json"
+                state_path = ROOT / "records" / "examples" / "project_state.json"
+                workflow_text = "ESP8266 Milestone 05 end-to-end engineering workflow"
+            else:
+                workflow_path = ROOT / "workflows" / "esp8266_gpio.json"
+                validations_path = ROOT / "records" / "examples" / "esp8266_gpio_validations.json"
+                state_path = ROOT / "records" / "examples" / "project_state.json"
+                workflow_text = "ESP8266 GPIO engineering reference workflow"
             report = execute_workflow(
                 task_text=workflow_text,
                 repository_root=ROOT,

@@ -1,0 +1,9 @@
+{
+  "id": "DEC-M05-001",
+  "title": "Keep the Milestone 05 project separate from historical firmware",
+  "status": "accepted",
+  "rationale": "A fresh, isolated PlatformIO project provides a reproducible build baseline without rewriting or claiming recovery of historical source.",
+  "requirement_ids": ["REQ-M05-ESP8266-001"],
+  "evidence_ids": ["EV-M05-BUILD-001", "EV-M05-BOARD-001"],
+  "consequences": ["Reference project can be built independently", "Physical validation remains pending and human-controlled"]
+}

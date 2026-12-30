@@ -1,0 +1,54 @@
+{
+  "validations": [
+    {
+      "id": "VAL-M05-BUILD-001",
+      "type": "build",
+      "status": "passed",
+      "verification_level": "V1",
+      "physical_claim": false,
+      "requirement_ids": ["REQ-M05-ESP8266-001"],
+      "artifact": "records/executions/esp8266-gpio-build.json",
+      "notes": "PlatformIO 6.2.0 built nodemcuv2 successfully; 28104 bytes RAM and 261495 bytes flash reported. No upload or hardware result."
+    },
+    {
+      "id": "VAL-M05-INVALID-BUILD-001",
+      "type": "build",
+      "status": "passed",
+      "verification_level": "V1",
+      "physical_claim": false,
+      "requirement_ids": ["REQ-M05-ESP8266-001"],
+      "artifact": "records/executions/esp8266-gpio-invalid-build.json",
+      "notes": "Intentional unknown-board build failed with exit 1 and Unknown board ID. This negative test confirmed failure handling."
+    },
+    {
+      "id": "VAL-M05-HOST-001",
+      "type": "host_test",
+      "status": "passed",
+      "verification_level": "V1",
+      "physical_claim": false,
+      "requirement_ids": ["REQ-M05-ESP8266-001"],
+      "artifact": "records/executions/esp8266-gpio-host-test.json",
+      "notes": "Active-low LED policy host test compiled and passed. Target firmware behavior is not established."
+    },
+    {
+      "id": "VAL-M05-STATIC-001",
+      "type": "static_analysis",
+      "status": "passed",
+      "verification_level": "V1",
+      "physical_claim": false,
+      "requirement_ids": ["REQ-M05-ESP8266-001"],
+      "artifact": "records/executions/esp8266-gpio-static.json",
+      "notes": "Cppcheck 2.13.0 passed against actual C++ reference source with C++11 settings."
+    },
+    {
+      "id": "VAL-M05-PHYSICAL-001",
+      "type": "physical_validation",
+      "status": "not-run",
+      "verification_level": "V3",
+      "physical_claim": false,
+      "requirement_ids": ["REQ-M05-ESP8266-001"],
+      "artifact": "records/examples/physical_validation_pending.json",
+      "notes": "Hardware upload and observation are not performed. Human confirmation remains required."
+    }
+  ]
+}

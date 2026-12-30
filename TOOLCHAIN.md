@@ -28,3 +28,13 @@
 - `V3` is reserved for human-confirmed physical hardware evidence.
 - A PlatformIO build or host-test pass does not set `physical_claim=true`.
 - A physical-intake record remains pending until a human explicitly confirms it and supplies evidence.
+
+## Milestone 05 reference evidence
+
+- Valid PlatformIO build: passed, `nodemcuv2`, exit 0, 28104 bytes RAM and 261495 bytes flash.
+- Intentional invalid board: failed, exit 1, unknown board ID captured.
+- Firmware-independent C++11 LED policy host test: passed.
+- Cppcheck 2.13.0: passed against actual reference C/C++ source.
+- Physical upload: not performed.
+
+See `MILESTONE_05.md` for report and evidence details.

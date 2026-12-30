@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/model_request.schema.json",
+  "title": "CAEEA Structured Model Request",
+  "type": "object",
+  "required": ["task", "specialist", "context", "timeout_seconds", "metadata"],
+  "properties": {
+    "task": {"type": "string", "minLength": 1},
+    "specialist": {"enum": ["system_architect", "hardware_engineer", "pcb_engineer", "firmware_engineer", "integration_engineer", "test_engineer", "optimization_engineer"]},
+    "context": {"type": "array", "items": {"type": ["string", "object"]}},
+    "timeout_seconds": {"type": "integer", "minimum": 1},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": true
+}

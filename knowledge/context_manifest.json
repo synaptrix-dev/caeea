@@ -31,6 +31,16 @@
       "tags": ["validation", "integration", "firmware", "hardware", "requirements"],
       "evidence_scope": "project policy",
       "always_include": true
+    },
+    {
+      "path": "reference/esp8266-gpio/README.md",
+      "tags": ["hardware", "firmware", "gpio", "validation"],
+      "evidence_scope": "C4-C5"
+    },
+    {
+      "path": "reference/esp8266-gpio/include/led_policy.h",
+      "tags": ["firmware", "gpio", "hardware"],
+      "evidence_scope": "C4"
     }
   ]
 }

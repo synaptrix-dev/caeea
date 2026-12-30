@@ -13,8 +13,8 @@ def validate_task_report(report: dict) -> list:
     )
     errors = [f"missing required field: {field}" for field in required if field not in report]
 
-    if report.get("model_integration") != "out_of_scope":
-        errors.append("model_integration must be out_of_scope")
+    if report.get("model_integration") not in {"out_of_scope", "provider-neutral-foundation"}:
+        errors.append("model_integration must be out_of_scope or provider-neutral-foundation")
 
     if report.get("physical_validation_performed") is not False:
         for validation in report.get("validations", []):

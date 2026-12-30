@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/model_response.schema.json",
+  "title": "CAEEA Structured Model Response",
+  "type": "object",
+  "required": ["status", "provider", "model", "content", "usage", "plan"],
+  "properties": {
+    "status": {"enum": ["passed", "failed", "timeout", "inconclusive"]},
+    "provider": {"type": "string"},
+    "model": {"type": ["string", "null"]},
+    "content": {"type": "object"},
+    "usage": {
+      "type": "object",
+      "properties": {
+        "observable": {"type": "boolean"},
+        "provider_reported": {"type": "boolean"},
+        "input_tokens": {"type": ["integer", "null"]},
+        "output_tokens": {"type": ["integer", "null"]},
+        "credits": {"type": ["number", "null"]},
+        "estimated_cost": {"type": ["number", "null"]}
+      }
+    },
+    "plan": {"type": "object"},
+    "error": {"type": "object"}
+  },
+  "additionalProperties": true
+}

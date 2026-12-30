@@ -90,3 +90,25 @@ Last audited: 2026-12-30
 - Cppcheck: 2.13.0 available; static analysis of `core/` was not-run because no C/C++ source files exist there.
 - Hardware intake: a pending V3 record exists and no physical claim is active.
 - AI/model integration remains out of scope.
+
+## Milestone 05 reference-project update
+
+- A separate reproducible project exists at `reference/esp8266-gpio/`.
+- PlatformIO 6.2.0 successfully built `nodemcuv2` with Arduino ESP8266 3.1.2.
+- Build memory: 28104/81920 RAM; 261495/1044464 flash.
+- An unknown-board build failed with exit 1, confirming controlled failure capture.
+- A C++11 LED policy host test passed.
+- Cppcheck 2.13.0 passed against the reference C/C++ source.
+- The GPIO LED target remains unuploaded and unobserved; physical evidence is pending human confirmation.
+- The exact board/PCB/module revision remains C5.
+
+## Milestone 06 AI-orchestration update
+
+- Provider-neutral `ModelRequest` and `ProviderAdapter` interfaces exist.
+- A deterministic mock provider is implemented and tested.
+- L0-L3 and R2/R3 orchestration policy is implemented.
+- Context duplicate elimination and character-budget enforcement exist.
+- Seven specialist contracts are defined, not implemented as independent agents.
+- Usage records preserve unknown token/credit/cost values instead of fabricating them.
+- Timeout and provider-failure paths are tested.
+- Automatic model switching and production Copilot API integration remain out of scope.

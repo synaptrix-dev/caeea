@@ -57,3 +57,25 @@ The reference workflow is a planning and evidence-traceability demonstration. It
 ```
 
 Physical confirmation is manual and requires supporting evidence. Software build/test results never become physical hardware evidence.
+
+## Milestone 05 reproducible ESP8266 project
+
+```sh
+.venv/bin/python scripts/caeea.py execute-build --project reference/esp8266-gpio --environment nodemcuv2 --output records/executions/esp8266-gpio-build.json
+.venv/bin/python scripts/caeea.py execute-test --test-command .venv/bin/python scripts/run_reference_host_test.py --output records/executions/esp8266-gpio-host-test.json
+.venv/bin/python scripts/caeea.py execute-static --path reference/esp8266-gpio --output records/executions/esp8266-gpio-static.json
+.venv/bin/python scripts/caeea.py reference esp8266-m05 --output /tmp/caeea-m05-report.json
+```
+
+See `MILESTONE_05.md` for evidence boundaries and the intentional invalid-build case.
+
+## Milestone 06 provider-neutral AI orchestration
+
+```sh
+.venv/bin/python scripts/caeea.py model-plan "Implement ESP8266 UART peripheral driver"
+.venv/bin/python scripts/caeea.py model-run "Summarize GPIO constraints" --specialist firmware_engineer
+.venv/bin/python scripts/caeea.py context-budget "Review ESP8266 GPIO hardware constraints" --max-chars 5000
+.venv/bin/python scripts/caeea.py specialists firmware_engineer
+```
+
+The current provider is a deterministic mock. No Copilot API, exact credit accounting or automatic model switching is assumed.

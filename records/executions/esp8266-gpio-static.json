@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "command": [
+    "/usr/bin/cppcheck",
+    "--language=c++",
+    "--std=c++11",
+    "--enable=warning,style,performance,portability",
+    "--error-exitcode=1",
+    "/media/sai-sundar/New Volume/Projects/CAEEA/reference/esp8266-gpio/include/led_policy.h",
+    "/media/sai-sundar/New Volume/Projects/CAEEA/reference/esp8266-gpio/src/main.cpp",
+    "/media/sai-sundar/New Volume/Projects/CAEEA/reference/esp8266-gpio/test/led_policy_test.cpp"
+  ],
+  "stdout": "Checking /media/sai-sundar/New Volume/Projects/CAEEA/reference/esp8266-gpio/include/led_policy.h ...\n1/3 files checked 36% done\nChecking /media/sai-sundar/New Volume/Projects/CAEEA/reference/esp8266-gpio/src/main.cpp ...\n2/3 files checked 74% done\nChecking /media/sai-sundar/New Volume/Projects/CAEEA/reference/esp8266-gpio/test/led_policy_test.cpp ...\n3/3 files checked 100% done\n",
+  "stderr": "",
+  "duration_seconds": 0.027,
+  "tool": "cppcheck",
+  "verification_level": "V1",
+  "physical_claim": false,
+  "warnings": []
+}

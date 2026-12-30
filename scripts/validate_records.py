@@ -54,6 +54,24 @@ def main() -> int:
                 print(f"PASS {path.relative_to(ROOT)}")
             continue
 
+        if str(record.get("id", "")).startswith("USE-"):
+            errors = []
+            if record.get("provider_usage_observable") is True:
+                if record.get("input_tokens") is None and record.get("output_tokens") is None:
+                    errors.append("provider_usage_observable requires at least one provider-reported usage field")
+            if record.get("provider_usage_observable") is False:
+                for field in ("input_tokens", "output_tokens", "credits", "estimated_cost"):
+                    if record.get(field) is not None:
+                        errors.append("unobservable usage field must be null: " + field)
+            if errors:
+                print(f"FAIL {path.relative_to(ROOT)}:")
+                for error in errors:
+                    print(f"  - {error}")
+                failed = True
+            else:
+                print(f"PASS {path.relative_to(ROOT)}")
+            continue
+
         if "validations" in record and isinstance(record["validations"], list):
             nested_errors = []
             for index, validation in enumerate(record["validations"]):

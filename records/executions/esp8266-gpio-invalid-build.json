@@ -1,0 +1,24 @@
+{
+  "status": "failed",
+  "exit_code": 1,
+  "command": [
+    "/media/sai-sundar/New Volume/Projects/CAEEA/.venv/bin/platformio",
+    "run",
+    "-d",
+    "/media/sai-sundar/New Volume/Projects/CAEEA/reference/esp8266-gpio",
+    "-c",
+    "/media/sai-sundar/New Volume/Projects/CAEEA/reference/esp8266-gpio/platformio_invalid.ini",
+    "-e",
+    "invalid_board"
+  ],
+  "stdout": "Processing invalid_board (platform: espressif8266; board: caeea_board_that_does_not_exist; framework: arduino)\n--------------------------------------------------------------------------------\nVerbose mode can be enabled via `-v, --verbose` option\n",
+  "stderr": "Error: Unknown board ID 'caeea_board_that_does_not_exist'\n========================== [FAILED] Took 0.48 seconds ==========================\n",
+  "duration_seconds": 1.02,
+  "ram_report": null,
+  "flash_report": null,
+  "tool": "platformio",
+  "verification_level": "V1",
+  "physical_claim": false,
+  "warnings": [],
+  "tool_version": "PlatformIO Core, version 6.2.0"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "REQ-M05-ESP8266-001",
+  "title": "Provide a reproducible ESP8266 GPIO LED reference",
+  "description": "The isolated reference project shall compile for nodemcuv2, use GPIO2/D4 active-low logic, pass host/static validation, expose build failure handling, and remain separate from physical hardware evidence.",
+  "status": "partially_verified",
+  "verification": ["source_review", "build", "host_test", "static_analysis", "physical_validation"],
+  "decision_ids": ["DEC-M05-001"],
+  "implementation_refs": ["reference/esp8266-gpio/platformio.ini", "reference/esp8266-gpio/src/main.cpp", "reference/esp8266-gpio/include/led_policy.h"],
+  "evidence_ids": ["EV-M05-BUILD-001", "EV-M05-BOARD-001"]
+}

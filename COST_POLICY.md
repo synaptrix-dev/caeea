@@ -88,3 +88,13 @@ Future adapters may expose per-project budgets or model caps, but no budget shou
 - No provider usage or credit accounting is implemented.
 - The deterministic core performs local file and JSON operations without model invocation.
 - Cost values remain unavailable unless a provider adapter supplies authoritative usage data.
+
+## Milestone 06 implementation status
+
+- Provider-neutral model interfaces and a mock provider are implemented.
+- L0 tasks prefer deterministic execution.
+- L1-L3 tasks use explicit lightweight, standard or advanced policy tiers.
+- R2/R3 tasks require independent verification and human gates.
+- Context budgets are enforced locally before model calls.
+- Exact tokens, credits and cost remain unknown unless the provider explicitly reports them.
+- Automatic model switching is disabled; provider selection is explicitly configured.

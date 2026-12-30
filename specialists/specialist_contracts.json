@@ -1,0 +1,18 @@
+{
+  "specialists": [
+    {"name": "system_architect", "responsibility": "Requirements, architecture, interfaces and lifecycle decomposition."},
+    {"name": "hardware_engineer", "responsibility": "MCU/component/circuit selection and evidence-aware hardware constraints."},
+    {"name": "pcb_engineer", "responsibility": "Schematic and PCB layout planning with verified constraints."},
+    {"name": "firmware_engineer", "responsibility": "Firmware architecture, implementation and target constraints."},
+    {"name": "integration_engineer", "responsibility": "Hardware/software interfaces, communication and deployment integration."},
+    {"name": "test_engineer", "responsibility": "Requirements-based software, hardware and regression validation."},
+    {"name": "optimization_engineer", "responsibility": "Measured resource, timing, power and cost optimization."}
+  ],
+  "coordination_rules": {
+    "one_primary_specialist_per_request": true,
+    "independent_verification_required_for_R2_R3": true,
+    "model_output_is_not_engineering_authority": true,
+    "deterministic_tools_own_build_test_state": true,
+    "automatic_model_switching": false
+  }
+}

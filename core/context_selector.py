@@ -47,3 +47,27 @@ def select_context(task: dict, repository_root: Path) -> dict:
                 missing.append(path_text)
 
     return {"selected": selected, "missing": missing}
+
+
+def select_context_with_budget(task: dict, repository_root: Path, max_chars: int) -> dict:
+    from .context_budget import enforce_context_budget, estimate_context_size
+
+    selected = select_context(task, repository_root)
+    items = []
+    for item in selected["selected"]:
+        path = repository_root / item["path"]
+        content = path.read_text(encoding="utf-8") if path.is_file() else ""
+        items.append({**item, "content": content})
+
+    estimate = estimate_context_size(items)
+    budget = enforce_context_budget(items, max_chars)
+    return {
+        "selected": [
+            {key: value for key, value in item.items() if key != "content"}
+            for item in budget["selected"]
+        ],
+        "missing": selected["missing"],
+        "deferred": budget["deferred"],
+        "estimate": estimate,
+        "budget": {"estimated_chars": budget["estimated_chars"], "max_chars": max_chars},
+    }

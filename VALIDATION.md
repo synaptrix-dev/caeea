@@ -133,3 +133,26 @@ A task is complete only when its lifecycle deliverable is traced to requirements
 - Cppcheck adapter: available as Cppcheck 2.13.0; result not-run because no C/C++ source existed in the selected path.
 - Physical hardware: a pending human-controlled intake record was created; no human confirmation or physical claim exists.
 - Integration suite: execution, failure-path and physical-intake tests passed.
+
+## 13. Milestone 05 validation result
+
+- Isolated ESP8266 reference project: source review completed.
+- Valid PlatformIO build: passed, exit 0, V1 evidence.
+- Build memory: 28104 bytes RAM and 261495 bytes flash reported.
+- Intentional invalid-board build: failed as expected, exit 1, demonstrating failure capture.
+- C++11 LED policy host test: passed, V1 evidence.
+- Cppcheck 2.13.0 against actual reference C/C++ source: passed, V1 evidence.
+- Physical upload and GPIO LED observation: not performed.
+- Human physical-confirmation record: pending.
+- Overall M05 acceptance: blocked until V3 human-confirmed hardware evidence exists.
+
+## 14. Milestone 06 validation result
+
+- Mock provider: passed structured-response tests.
+- L0-L3 reasoning policy: passed deterministic tests.
+- Provider failure and timeout handling: passed.
+- Context duplicate and budget tests: passed.
+- Seven specialist contracts: validated.
+- Usage records: mock usage reports no fabricated tokens or cost.
+- Full suite: 46 tests passed.
+- Production provider integration: not implemented or claimed.

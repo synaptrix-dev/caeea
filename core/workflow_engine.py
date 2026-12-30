@@ -65,6 +65,8 @@ def execute_workflow(
     workflow_path: Path = None,
     validation_path: Path = None,
     state_path: Path = None,
+    model_orchestrator=None,
+    specialist: str = "system_architect",
 ) -> dict:
     """Execute the deterministic core and return a traceable report."""
     if not isinstance(task_text, str) or not task_text.strip():
@@ -80,6 +82,11 @@ def execute_workflow(
         if workflow_text:
             classification = classify_task(workflow_text)
             context = select_context(classification, repository_root)
+
+    model_response = None
+    if model_orchestrator:
+        model_context = [item["path"] for item in context["selected"]]
+        model_response = model_orchestrator.execute(task_text, model_context, specialist, classification)
 
     normalized_validations = []
     if validation_path:
@@ -151,7 +158,8 @@ def execute_workflow(
         "physical_validation_performed": physical_validation,
         "status": report_status,
         "acceptance_status": acceptance_status,
-        "model_integration": "out_of_scope",
+        "model_integration": "provider-neutral-foundation" if model_response else "out_of_scope",
+        "model_response": model_response,
     }
 
     if workflow:

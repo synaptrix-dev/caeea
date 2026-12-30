@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "command": [
+    ".venv/bin/python",
+    "scripts/run_reference_host_test.py"
+  ],
+  "stdout": "",
+  "stderr": "",
+  "duration_seconds": 0.275,
+  "tool": "host_test",
+  "verification_level": "V1",
+  "physical_claim": false,
+  "warnings": []
+}

@@ -109,3 +109,23 @@
 **Rationale:** Software execution cannot prove board behavior or electrical correctness.
 
 **Consequences:** The physical workflow remains non-automatic, evidence-backed and auditable.
+
+## ADR-012: Use a new isolated ESP8266 reference project
+
+**Status:** Accepted
+
+**Decision:** Milestone 05 creates `reference/esp8266-gpio/` instead of restoring or modifying historical firmware source.
+
+**Rationale:** A fresh project provides reproducible build evidence and avoids fabricated recovery claims.
+
+**Consequences:** All board behavior remains unclaimed until a separately human-confirmed physical test exists.
+
+## ADR-013: Provider-neutral mock orchestration with explicit verification
+
+**Status:** Accepted
+
+**Decision:** Milestone 06 introduces provider interfaces, deterministic mock execution, context budgets and specialist contracts without a production provider or automatic switching.
+
+**Rationale:** This separates orchestration from provider APIs and proves timeout, failure and usage behavior safely.
+
+**Consequences:** Production adapters require verified provider capabilities. Model output cannot replace deterministic validation or human evidence.
