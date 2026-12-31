@@ -1,0 +1,9 @@
+{
+  "validations": [
+    {"id":"VAL-M10-GPIO-001","type":"source_review","status":"not-run","verification_level":"V1","physical_claim":false,"requirement_ids":["REQ-GPIO-001","REQ-GPIO-002","REQ-GPIO-003","REQ-GPIO-004","REQ-GPIO-005"],"artifact":null,"notes":"Pending independent review of the first live generated candidate."},
+    {"id":"VAL-M10-GPIO-002","type":"build","status":"not-run","verification_level":"V1","physical_claim":false,"requirement_ids":["REQ-GPIO-001","REQ-GPIO-002","REQ-GPIO-004","REQ-GPIO-005"],"artifact":null,"notes":"Pending staged PlatformIO build of the live generated candidate."},
+    {"id":"VAL-M10-GPIO-003","type":"host_test","status":"not-run","verification_level":"V1","physical_claim":false,"requirement_ids":["REQ-GPIO-002","REQ-GPIO-003"],"artifact":null,"notes":"Pending host-side candidate validation."},
+    {"id":"VAL-M10-GPIO-004","type":"static_analysis","status":"not-run","verification_level":"V1","physical_claim":false,"requirement_ids":["REQ-GPIO-001","REQ-GPIO-002","REQ-GPIO-003","REQ-GPIO-004","REQ-GPIO-005"],"artifact":null,"notes":"Pending cppcheck/formatting review of the live generated candidate."},
+    {"id":"VAL-M10-GPIO-005","type":"physical_validation","status":"not-run","verification_level":"V3","physical_claim":false,"requirement_ids":["REQ-GPIO-001","REQ-GPIO-003","REQ-GPIO-005"],"artifact":null,"notes":"No live generated candidate has been uploaded or physically observed."}
+  ]
+}

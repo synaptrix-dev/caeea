@@ -1,0 +1,9 @@
+{
+  "id": "REQ-GPIO-001",
+  "title": "GPIO2 LED policy implementation",
+  "description": "The generated firmware shall use GPIO2/D4 according to the documented active-low LED mapping for the tested board.",
+  "status": "draft",
+  "verification": ["source_review", "build", "host_test", "static_analysis"],
+  "implementation_refs": ["reference/esp8266-gpio/include/led_policy.h", "reference/esp8266-gpio/src/main.cpp"],
+  "evidence_ids": ["EV-M05-BOARD-001"]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "REQ-GPIO-002",
+  "title": "Non-blocking execution behavior",
+  "description": "LED policy updates shall not use blocking delay loops as the required execution mechanism.",
+  "status": "draft",
+  "verification": ["source_review", "host_test", "static_analysis"],
+  "implementation_refs": ["reference/esp8266-gpio/src/main.cpp"]
+}

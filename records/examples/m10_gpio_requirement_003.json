@@ -1,0 +1,8 @@
+{
+  "id": "REQ-GPIO-003",
+  "title": "Correct active-low output handling",
+  "description": "Logical on shall drive GPIO2 low and logical off shall drive GPIO2 high for the tested board.",
+  "status": "draft",
+  "verification": ["source_review", "host_test", "static_analysis"],
+  "implementation_refs": ["reference/esp8266-gpio/include/led_policy.h"]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "REQ-GPIO-005",
+  "title": "Correct boot-state assumptions",
+  "description": "GPIO2 use shall account for boot HIGH requirements and initialize the onboard LED to a safe inactive state.",
+  "status": "draft",
+  "verification": ["source_review", "build", "static_analysis", "physical_validation"],
+  "implementation_refs": ["reference/esp8266-gpio/include/led_policy.h", "reference/esp8266-gpio/src/main.cpp"]
+}

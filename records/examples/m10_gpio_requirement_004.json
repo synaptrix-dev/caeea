@@ -1,0 +1,8 @@
+{
+  "id": "REQ-GPIO-004",
+  "title": "No prohibited flash-pin use",
+  "description": "The implementation shall not select GPIO6 through GPIO11 for ordinary application use.",
+  "status": "draft",
+  "verification": ["source_review", "static_analysis", "build"],
+  "implementation_refs": ["reference/esp8266-gpio/src/main.cpp"]
+}
