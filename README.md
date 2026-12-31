@@ -94,3 +94,14 @@ The supported production adapter is the OpenAI Responses API. Install the CLI de
 The mock path validates routing and report shape, not engineering correctness. Live provider behavior requires an explicitly configured credential and network access. Human approval is required for R2/R3 hardware decisions; no model response constitutes physical validation.
 
 See `MILESTONE_07.md` for implemented orchestration behavior, verification boundaries and the focused test command.
+
+## Milestone 08 AI quality assurance
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python scripts/caeea.py qa-check host_test
+.venv/bin/python scripts/caeea.py qa-check static_analysis
+.venv/bin/python scripts/caeea.py qa-check firmware_build
+```
+
+AI outputs remain unverified until independent evidence is linked. The deterministic tool registry accepts fixed tool names only; model-generated shell commands are never executed. See `MILESTONE_08.md` for rubric, security, provider-usage and validation limitations.

@@ -7,7 +7,25 @@ from pathlib import PurePosixPath
 SECRET_ASSIGNMENT = re.compile(
     r"(?im)(\b(?:[A-Z0-9_]*(?:API[_-]?KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL)[A-Z0-9_]*)\b\s*[=:]\s*)([^\s,;]+)"
 )
+SECRET_TOKEN = re.compile(r"(?i)\b(?:sk-[A-Za-z0-9_-]{12,}|Bearer\s+[A-Za-z0-9._~-]+)")
 SECRET_VALUE = "[REDACTED]"
+
+
+def redact_sensitive_value(value):
+    if isinstance(value, str):
+        value = SECRET_ASSIGNMENT.sub(r"\1" + SECRET_VALUE, value)
+        return SECRET_TOKEN.sub(SECRET_VALUE, value)
+    if isinstance(value, list):
+        return [redact_sensitive_value(item) for item in value]
+    if isinstance(value, dict):
+        redacted = {}
+        for key, child in value.items():
+            if re.search(r"(?i)(api[_-]?key|token|secret|password|credential)", str(key)):
+                redacted[key] = SECRET_VALUE if child not in (None, "") else child
+            else:
+                redacted[key] = redact_sensitive_value(child)
+        return redacted
+    return value
 
 
 def sanitize_model_context(context: list) -> list:
@@ -18,7 +36,7 @@ def sanitize_model_context(context: list) -> list:
     sanitized = []
     for item in context:
         if isinstance(item, str):
-            sanitized.append(SECRET_ASSIGNMENT.sub(r"\1" + SECRET_VALUE, item))
+            sanitized.append(redact_sensitive_value(item))
             continue
         if not isinstance(item, dict):
             continue
@@ -28,7 +46,7 @@ def sanitize_model_context(context: list) -> list:
             continue
         copy = dict(item)
         if isinstance(copy.get("content"), str):
-            copy["content"] = SECRET_ASSIGNMENT.sub(r"\1" + SECRET_VALUE, copy["content"])
+            copy["content"] = redact_sensitive_value(copy["content"])
         sanitized.append(copy)
     return sanitized
 

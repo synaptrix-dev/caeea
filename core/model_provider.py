@@ -8,7 +8,7 @@ from abc import ABC, abstractmethod
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from .security_controls import sanitize_model_context
+from .security_controls import redact_sensitive_value, sanitize_model_context
 
 
 class ModelRequest:
@@ -119,10 +119,10 @@ class OpenAIResponsesProvider(ProviderAdapter):
         )
         safe_context = sanitize_model_context(request.context)
         input_text = json.dumps({
-            "task": request.task,
+            "task": redact_sensitive_value(request.task),
             "specialist": request.specialist,
             "context": safe_context,
-            "prior_inputs": request.metadata.get("inputs", {}),
+            "prior_inputs": redact_sensitive_value(request.metadata.get("inputs", {})),
         }, ensure_ascii=True)
         body = json.dumps({
             "model": self.model,
@@ -175,6 +175,7 @@ class OpenAIResponsesProvider(ProviderAdapter):
             raise ProviderFailure("OpenAI response did not contain a JSON object", code="invalid_model_output") from error
         if not isinstance(content, dict):
             raise ProviderFailure("OpenAI response content must be a JSON object", code="invalid_model_output")
+        content = redact_sensitive_value(content)
 
         provider_usage = payload.get("usage") or {}
         input_tokens = provider_usage.get("input_tokens")

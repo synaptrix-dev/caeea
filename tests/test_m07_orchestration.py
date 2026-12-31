@@ -105,14 +105,14 @@ class SpecialistCoordinatorTests(unittest.TestCase):
             ["hardware_engineer", "firmware_engineer"],
         )
         self.assertEqual(len(report["project_state"]["specialist_runs"]), 1)
-            self.assertEqual(
-                report["specialist_orchestration"]["engineering_acceptance"],
-                "pending_independent_verification",
-            )
-            self.assertTrue(all(
-                entry["status"] == "unverified"
-                for entry in report["specialist_orchestration"]["history"]
-            ))
+        self.assertEqual(
+            report["specialist_orchestration"]["engineering_acceptance"],
+            "pending_independent_verification",
+        )
+        self.assertTrue(all(
+            entry["status"] == "unverified"
+            for entry in report["specialist_orchestration"]["history"]
+        ))
 
 
 class RetryingProvider(ProviderAdapter):
