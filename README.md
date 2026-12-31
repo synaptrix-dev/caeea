@@ -103,5 +103,14 @@ See `MILESTONE_07.md` for implemented orchestration behavior, verification bound
 .venv/bin/python scripts/caeea.py qa-check static_analysis
 .venv/bin/python scripts/caeea.py qa-check firmware_build
 ```
+## Milestone 09 verified execution
+
+```sh
+.venv/bin/python scripts/caeea.py generate-firmware "Implement a non-blocking GPIO2 LED policy update"
+.venv/bin/python scripts/caeea.py verify-generated candidate.json --output /tmp/verification.json
+.venv/bin/python scripts/caeea.py benchmark benchmark-runs.json
+```
+
+Generated firmware candidates are checked only in a temporary project copy. Missing format tooling, live provider authentication, requirement evidence, or human review prevents an accepted outcome. See `MILESTONE_09.md` for input format and current verification results.
 
 AI outputs remain unverified until independent evidence is linked. The deterministic tool registry accepts fixed tool names only; model-generated shell commands are never executed. See `MILESTONE_08.md` for rubric, security, provider-usage and validation limitations.

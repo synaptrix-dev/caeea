@@ -35,6 +35,9 @@ from core.model_provider import MockProvider, OpenAIResponsesProvider
 from core.model_orchestrator import ModelOrchestrator
 from core.specialist_coordinator import SpecialistCoordinator
 from core.qa_tools import run_registered_tool
+from core.generated_code_verifier import verify_generated_firmware
+from core.benchmarking import compare_execution_modes
+from core.firmware_generation import generate_and_verify_firmware
 from core.context_budget import enforce_context_budget, estimate_context_size
 from core.context_selector import select_context_with_budget
 from core.specialist_contracts import SPECIALISTS, get_specialist, validate_specialist_request
@@ -117,6 +120,18 @@ def build_parser() -> argparse.ArgumentParser:
     qa_check = subparsers.add_parser("qa-check", help="Run a fixed deterministic engineering check")
     qa_check.add_argument("tool", choices=["host_test", "static_analysis", "firmware_build"])
 
+    verify_generated = subparsers.add_parser("verify-generated", help="Verify candidate firmware in a temporary project copy")
+    verify_generated.add_argument("candidate", type=Path, help="JSON object mapping approved relative file paths to source text")
+    verify_generated.add_argument("--output", type=Path, help="Write verification report JSON")
+
+    generate_firmware = subparsers.add_parser("generate-firmware", help="Generate a firmware candidate and verify it in a temporary project copy")
+    generate_firmware.add_argument("task", help="Firmware task; avoid including secrets or sensitive data")
+    generate_firmware.add_argument("--timeout", type=int, default=30)
+    generate_firmware.add_argument("--max-context-chars", type=int, default=12000)
+
+    benchmark = subparsers.add_parser("benchmark", help="Compare recorded single/multi-specialist model runs")
+    benchmark.add_argument("records", type=Path, help="JSON with single_specialist and multi_specialist run arrays")
+
     context_budget = subparsers.add_parser("context-budget", help="Estimate and enforce context size")
     context_budget.add_argument("task", help="Engineering task text")
     context_budget.add_argument("--max-chars", type=int, default=20000)
@@ -188,7 +203,50 @@ def main() -> int:
         if args.command == "qa-check":
             result = run_registered_tool({"tool": args.tool, "arguments": {}}, ROOT)
             print_json(result)
-            return 0 if result["status"] in {"passed", "not-run"} else 1
+            return 0 if result["status"] == "passed" else 1
+
+        if args.command == "verify-generated":
+            candidate_path = args.candidate.resolve()
+            if not candidate_path.is_file():
+                raise ValueError("candidate JSON file does not exist")
+            if candidate_path.stat().st_size > 1_000_000:
+                raise ValueError("candidate JSON exceeds 1 MB input limit")
+            with candidate_path.open("r", encoding="utf-8") as handle:
+                candidate_files = json.load(handle)
+            result = verify_generated_firmware(candidate_files, ROOT)
+            if args.output:
+                output = args.output.resolve()
+                output.parent.mkdir(parents=True, exist_ok=True)
+                with output.open("w", encoding="utf-8") as handle:
+                    json.dump(result, handle, indent=2)
+                    handle.write("\n")
+                print(str(output))
+            else:
+                print_json(result)
+            return 0 if result["status"] == "passed" else 1
+
+        if args.command == "benchmark":
+            with args.records.resolve().open("r", encoding="utf-8") as handle:
+                records = json.load(handle)
+            if not isinstance(records, dict):
+                raise ValueError("benchmark input must be an object")
+            result = compare_execution_modes(
+                records.get("single_specialist", []),
+                records.get("multi_specialist", []),
+            )
+            print_json(result)
+            return 0
+
+        if args.command == "generate-firmware":
+            orchestrator = ModelOrchestrator(OpenAIResponsesProvider(), timeout_seconds=args.timeout)
+            result = generate_and_verify_firmware(
+                args.task,
+                orchestrator,
+                ROOT,
+                max_context_chars=args.max_context_chars,
+            )
+            print_json(result)
+            return 0 if result["candidate_verified"] else 1
 
         if args.command == "context-budget":
             classification = classify_task(args.task)

@@ -11,6 +11,7 @@ if str(ROOT) not in sys.path:
 
 from core.model_provider import ModelRequest, OpenAIResponsesProvider, ProviderFailure
 from core.security_controls import (
+    redact_sensitive_value,
     sanitize_model_context,
     validate_model_tool_request,
     validate_registered_tool_request,
@@ -30,6 +31,9 @@ class ContextSecurityTests(unittest.TestCase):
         self.assertNotIn("secret-value", context[0]["content"])
         self.assertIn("[REDACTED]", context[0]["content"])
         self.assertEqual(context[1]["path"], ".env.example")
+        redacted_response = redact_sensitive_value({"api_key": "response-secret", "note": "Bearer token-secret"})
+        self.assertNotIn("response-secret", str(redacted_response))
+        self.assertNotIn("token-secret", str(redacted_response))
 
     def test_instruction_like_document_is_explicitly_untrusted_to_provider(self):
         captured = {}
