@@ -23,15 +23,25 @@ class FormattingEnvironmentTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0)
         self.assertIn("clang-format version", completed.stdout)
 
-    def test_reference_formatting_failure_is_observable(self):
+    def test_reference_formatting_passes(self):
         executable = ROOT / ".venv" / "bin" / "clang-format"
         completed = subprocess.run([
             str(executable), "--dry-run", "--Werror", "-style=file",
             str(ROOT / "reference/esp8266-gpio/src/main.cpp"),
             str(ROOT / "reference/esp8266-gpio/include/led_policy.h"),
         ], capture_output=True, text=True)
-        self.assertNotEqual(completed.returncode, 0)
-        self.assertIn("clang-format-vio", completed.stderr)
+        self.assertEqual(completed.returncode, 0)
+        self.assertEqual(completed.stderr, "")
+
+    def test_malformed_candidate_format_fails(self):
+        executable = ROOT / ".venv" / "bin" / "clang-format"
+        with tempfile.TemporaryDirectory() as directory:
+            candidate = Path(directory) / "candidate.cpp"
+            candidate.write_text("void setup(){   int x=1;}\n", encoding="utf-8")
+            completed = subprocess.run([
+                str(executable), "--dry-run", "--Werror", "-style=file", str(candidate)
+            ], capture_output=True, text=True)
+            self.assertNotEqual(completed.returncode, 0)
 
     def test_well_formed_candidate_format_passes(self):
         executable = ROOT / ".venv" / "bin" / "clang-format"

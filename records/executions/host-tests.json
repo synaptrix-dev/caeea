@@ -2,17 +2,12 @@
   "status": "passed",
   "exit_code": 0,
   "command": [
-    "/media/sai-sundar/New Volume/Projects/CAEEA/.venv/bin/python",
-    "-m",
-    "unittest",
-    "discover",
-    "-s",
-    "tests",
-    "-v"
+    ".venv/bin/python",
+    "scripts/run_reference_host_test.py"
   ],
   "stdout": "",
-  "stderr": "test_missing_document_is_reported (test_m02_core.ContextSelectorTests.test_missing_document_is_reported) ... ok\ntest_relevant_context_selected (test_m02_core.ContextSelectorTests.test_relevant_context_selected) ... ok\ntest_merge_preserves_existing_and_adds_defects (test_m02_core.ProjectStateTests.test_merge_preserves_existing_and_adds_defects) ... ok\ntest_c1_requires_actual_board (test_m02_core.RecordValidatorTests.test_c1_requires_actual_board) ... ok\ntest_invalid_requirement_status (test_m02_core.RecordValidatorTests.test_invalid_requirement_status) ... ok\ntest_firmware_gpio_task (test_m02_core.TaskClassifierTests.test_firmware_gpio_task) ... ok\ntest_lookup_task_stays_low_complexity (test_m02_core.TaskClassifierTests.test_lookup_task_stays_low_complexity) ... ok\ntest_unknown_board_escalates_risk (test_m02_core.TaskClassifierTests.test_unknown_board_escalates_risk) ... ok\ntest_build_result_is_v1_not_physical (test_m02_core.ValidationProcessorTests.test_build_result_is_v1_not_physical) ... ok\ntest_invalid_status_rejected (test_m02_core.ValidationProcessorTests.test_invalid_status_rejected) ... ok\ntest_physical_claim_requires_v3 (test_m02_core.ValidationProcessorTests.test_physical_claim_requires_v3) ... ok\ntest_cli_classify (test_m03_runtime.CliIntegrationTests.test_cli_classify) ... ok\ntest_cli_reference_report (test_m03_runtime.CliIntegrationTests.test_cli_reference_report) ... ok\ntest_planned_workflow_without_validation_is_explicit (test_m03_runtime.WorkflowEngineTests.test_planned_workflow_without_validation_is_explicit) ... ok\ntest_reference_esp8266_workflow (test_m03_runtime.WorkflowEngineTests.test_reference_esp8266_workflow) ... ok\ntest_validation_pass_is_not_physical_validation (test_m03_runtime.WorkflowEngineTests.test_validation_pass_is_not_physical_validation) ... ok\ntest_write_report_creates_structured_json (test_m03_runtime.WorkflowEngineTests.test_write_report_creates_structured_json) ... ok\ntest_failed_command_capture (test_m04_execution.ExecutionToolTests.test_failed_command_capture) ... ok\ntest_host_result_never_claims_hardware (test_m04_execution.ExecutionToolTests.test_host_result_never_claims_hardware) ... ok\ntest_memory_report_parser (test_m04_execution.ExecutionToolTests.test_memory_report_parser) ... ok\ntest_missing_executable_is_not_run (test_m04_execution.ExecutionToolTests.test_missing_executable_is_not_run) ... ok\ntest_successful_command_capture (test_m04_execution.ExecutionToolTests.test_successful_command_capture) ... ok\ntest_cli_build_is_not_run_without_platformio_config (test_m04_execution.IntegrationTests.test_cli_build_is_not_run_without_platformio_config) ... ok\ntest_confirmed_physical_record_requires_human_flag (test_m04_execution.IntegrationTests.test_confirmed_physical_record_requires_human_flag) ... ok\ntest_pending_physical_record_blocks_workflow (test_m04_execution.IntegrationTests.test_pending_physical_record_blocks_workflow) ... ok\ntest_confirmation_is_explicit_and_human_controlled (test_m04_execution.PhysicalIntakeTests.test_confirmation_is_explicit_and_human_controlled) ... ok\ntest_confirmation_requires_evidence (test_m04_execution.PhysicalIntakeTests.test_confirmation_requires_evidence) ... ok\ntest_pending_intake_is_not_confirmed (test_m04_execution.PhysicalIntakeTests.test_pending_intake_is_not_confirmed) ... ok\n\n----------------------------------------------------------------------\nRan 28 tests in 0.260s\n\nOK\n",
-  "duration_seconds": 0.368,
+  "stderr": "",
+  "duration_seconds": 0.279,
   "tool": "host_test",
   "verification_level": "V1",
   "physical_claim": false,

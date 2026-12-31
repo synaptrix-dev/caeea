@@ -11,9 +11,7 @@ void setup() {
 void loop() {
     static caeea::LogicalLevel level = caeea::LogicalLevel::Off;
 
-    level = level == caeea::LogicalLevel::Off
-                ? caeea::LogicalLevel::On
-                : caeea::LogicalLevel::Off;
+    level = level == caeea::LogicalLevel::Off ? caeea::LogicalLevel::On : caeea::LogicalLevel::Off;
 
     bool physicalHigh = caeea::logicalToPhysical(level);
     digitalWrite(caeea::kOnboardLedGpio, physicalHigh ? HIGH : LOW);

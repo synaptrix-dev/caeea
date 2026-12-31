@@ -10,8 +10,8 @@ Local formatting and staged-safety evidence is available. Live provider verifica
 - Dependency pin: `clang-format>=18,<20` in `requirements.txt`.
 - Configuration: `.clang-format` uses LLVM, 4-space indentation, C++ column limit 100, and no tabs.
 - Reference formatting baseline was checked with `clang-format --dry-run --Werror -style=file`.
-- The reference project currently reports violations in `reference/esp8266-gpio/src/main.cpp` and `include/led_policy.h`; the check is observable and non-zero. This is evidence of an unresolved formatting defect, not a formatting pass.
-- M10 tests cover formatter installation, pass/failure behavior, temporary-directory cleanup, symlink ancestors, traversal rejection, and provider-preflight secret redaction.
+- The two previously failing reference files were formatted and now pass `clang-format --dry-run --Werror -style=file`. The pass is observable and exit code 0.
+- M10 tests cover formatter installation, reference pass behavior, malformed-candidate failure behavior, temporary-directory cleanup, symlink ancestors, traversal rejection, and provider-preflight secret redaction.
 
 ## Live provider boundary
 
@@ -53,6 +53,13 @@ Their pending validation envelope is in `records/examples/m10_gpio_validations.j
 - C: hardware + firmware + independent `test_engineer`
 
 `core/m10_benchmark.py` defines these configurations and records calls, provider-reported token fields, correction cycles, verification results, accepted outcomes, and unknown measured/estimated costs without inventing values.
+
+## Local evidence completed
+
+- Reference host test passed.
+- Reference `nodemcuv2` PlatformIO build passed: RAM 28,104 / 81,920 bytes (34.3%), flash 261,495 / 1,044,464 bytes (25.0%).
+- Reference formatting dry-run passed after remediation.
+- Physical GPIO behavior remains unverified until actual hardware testing.
 
 ## Remaining live work
 

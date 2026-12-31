@@ -22,6 +22,6 @@ inline bool logicalToPhysical(LogicalLevel level) {
     return level == LogicalLevel::Off;
 }
 
-}  // namespace caeea
+} // namespace caeea
 
 #endif
