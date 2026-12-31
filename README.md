@@ -79,3 +79,18 @@ See `MILESTONE_05.md` for evidence boundaries and the intentional invalid-build 
 ```
 
 The current provider is a deterministic mock. No Copilot API, exact credit accounting or automatic model switching is assumed.
+
+## Milestone 07 specialist orchestration
+
+The coordinator selects specialists from task classification and runs them sequentially in dependency order. It validates contract output fields and citations against submitted context, tracks decisions/conflicts, enforces a context character budget and marks consequential hardware recommendations as pending human approval. Requirement coverage is explicitly reported as unassessed unless structured requirement records are supplied.
+
+The supported production adapter is the OpenAI Responses API. Install the CLI dependency with `.venv/bin/pip install -r requirements.txt`, copy `.env.example` to `.env`, and set `OPENAI_API_KEY` there. `OPENAI_MODEL` is optional and defaults to `gpt-4.1-mini`. The CLI loads the workspace-root `.env` without overriding variables already exported by the shell. `.env` is ignored by Git; keep its permissions private (for example, `chmod 600 .env`) and never paste credentials into source code, task text, records, or commits. Credentials are not stored in CAEEA reports. The API adapter captures provider-reported token counts; currency costs remain unknown rather than being inferred. OpenAI calls are opt-in; the mock remains the default.
+
+```sh
+.venv/bin/python scripts/caeea.py orchestrate "Review ESP8266 GPIO reference implementation and validation evidence" --provider mock --validations records/examples/esp8266_m05_validations.json --max-context-chars 12000
+.venv/bin/python scripts/caeea.py orchestrate "Review ESP8266 GPIO hardware constraints" --provider openai --output /tmp/caeea-m07-report.json
+```
+
+The mock path validates routing and report shape, not engineering correctness. Live provider behavior requires an explicitly configured credential and network access. Human approval is required for R2/R3 hardware decisions; no model response constitutes physical validation.
+
+See `MILESTONE_07.md` for implemented orchestration behavior, verification boundaries and the focused test command.

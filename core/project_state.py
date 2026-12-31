@@ -10,6 +10,7 @@ def update_project_state(state: dict, records: dict) -> dict:
     updated.setdefault("unresolved_issues", [])
     updated.setdefault("validated_requirements", [])
     updated.setdefault("validation_runs", [])
+    updated.setdefault("specialist_runs", [])
 
     defects = records.get("defects", [])
     if not isinstance(defects, list):
@@ -38,5 +39,11 @@ def update_project_state(state: dict, records: dict) -> dict:
             for requirement_id in validation.get("requirement_ids", []):
                 if requirement_id not in updated["validated_requirements"]:
                     updated["validated_requirements"].append(requirement_id)
+
+    specialist_run = records.get("specialist_run")
+    if specialist_run is not None:
+        if not isinstance(specialist_run, dict):
+            raise ValueError("specialist_run must be a mapping")
+        updated["specialist_runs"].append(specialist_run)
 
     return updated

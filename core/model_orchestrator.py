@@ -1,6 +1,7 @@
 """Cost-aware policy and provider-neutral model orchestration."""
 
 from concurrent.futures import ThreadPoolExecutor, TimeoutError
+import time
 
 from .model_provider import ModelRequest, ProviderFailure
 
@@ -14,9 +15,12 @@ POLICIES = {
 
 
 class ModelOrchestrator:
-    def __init__(self, provider, timeout_seconds=30):
+    def __init__(self, provider, timeout_seconds=30, max_retries=2):
+        if max_retries < 0:
+            raise ValueError("max_retries cannot be negative")
         self.provider = provider
         self.timeout_seconds = timeout_seconds
+        self.max_retries = max_retries
 
     def plan(self, classification: dict) -> dict:
         if not isinstance(classification, dict):
@@ -36,7 +40,7 @@ class ModelOrchestrator:
         policy["provider_selection"] = "single configured provider adapter"
         return policy
 
-    def execute(self, task: str, context: list, specialist: str, classification: dict) -> dict:
+    def execute(self, task: str, context: list, specialist: str, classification: dict, metadata: dict = None) -> dict:
         plan = self.plan(classification)
         if plan["model_tier"] == "deterministic":
             return {
@@ -48,13 +52,21 @@ class ModelOrchestrator:
                 "plan": plan,
             }
 
-        request = ModelRequest(task, context, specialist=specialist, timeout_seconds=self.timeout_seconds)
-        with ThreadPoolExecutor(max_workers=1) as executor:
+        request = ModelRequest(
+            task,
+            context,
+            specialist=specialist,
+            timeout_seconds=self.timeout_seconds,
+            metadata=metadata,
+        )
+        for attempt in range(self.max_retries + 1):
+            executor = ThreadPoolExecutor(max_workers=1)
             future = executor.submit(self.provider.complete, request, plan["model_tier"])
             try:
                 result = future.result(timeout=self.timeout_seconds)
             except TimeoutError:
                 future.cancel()
+                executor.shutdown(wait=False, cancel_futures=True)
                 return {
                     "status": "timeout",
                     "provider": "none",
@@ -63,8 +75,18 @@ class ModelOrchestrator:
                     "usage": {"observable": False, "provider_reported": False, "input_tokens": None, "output_tokens": None, "credits": None, "estimated_cost": None},
                     "plan": plan,
                 }
+            except ProviderFailure as error:
+                executor.shutdown(wait=True)
+                if error.retryable and attempt < self.max_retries:
+                    time.sleep(0.25 * (2 ** attempt))
+                    continue
+                raise
             except Exception as error:
+                executor.shutdown(wait=True)
                 raise ProviderFailure(str(error))
+            else:
+                executor.shutdown(wait=True)
+                break
         if not isinstance(result, dict):
             raise ProviderFailure("provider returned no structured response")
         if result.get("status") not in {"passed", "failed", "timeout", "inconclusive"}:

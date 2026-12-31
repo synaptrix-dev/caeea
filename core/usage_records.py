@@ -25,6 +25,7 @@ def create_usage_record(response: dict, task_id: str = None, correction_cycles: 
         "output_tokens": usage.get("output_tokens") if usage.get("provider_reported") else None,
         "credits": usage.get("credits") if usage.get("provider_reported") else None,
         "estimated_cost": usage.get("estimated_cost") if usage.get("provider_reported") else None,
+        "measured_cost": usage.get("measured_cost") if usage.get("provider_reported") else None,
         "execution_time_seconds": response.get("execution_time_seconds"),
         "correction_cycles": correction_cycles,
         "accepted_engineering_outcome": accepted,

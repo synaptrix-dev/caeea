@@ -67,6 +67,7 @@ def execute_workflow(
     state_path: Path = None,
     model_orchestrator=None,
     specialist: str = "system_architect",
+    specialist_coordinator=None,
 ) -> dict:
     """Execute the deterministic core and return a traceable report."""
     if not isinstance(task_text, str) or not task_text.strip():
@@ -84,9 +85,17 @@ def execute_workflow(
             context = select_context(classification, repository_root)
 
     model_response = None
+    specialist_orchestration = None
     if model_orchestrator:
         model_context = [item["path"] for item in context["selected"]]
         model_response = model_orchestrator.execute(task_text, model_context, specialist, classification)
+    if specialist_coordinator:
+        model_context = []
+        for item in context["selected"]:
+            path = repository_root / item["path"]
+            if path.is_file():
+                model_context.append({**item, "content": path.read_text(encoding="utf-8")})
+        specialist_orchestration = specialist_coordinator.run(task_text, classification, model_context)
 
     normalized_validations = []
     if validation_path:
@@ -101,6 +110,7 @@ def execute_workflow(
         "defects": workflow.get("known_defects", []) if workflow else [],
         "unresolved_issues": workflow.get("unresolved_issues", []) if workflow else context["missing"],
         "validations": normalized_validations,
+        "specialist_run": specialist_orchestration,
     }
     if context["missing"]:
         for issue in context["missing"]:
@@ -158,8 +168,9 @@ def execute_workflow(
         "physical_validation_performed": physical_validation,
         "status": report_status,
         "acceptance_status": acceptance_status,
-        "model_integration": "provider-neutral-foundation" if model_response else "out_of_scope",
+        "model_integration": "provider-neutral-foundation" if model_response or specialist_orchestration else "out_of_scope",
         "model_response": model_response,
+        "specialist_orchestration": specialist_orchestration,
     }
 
     if workflow:

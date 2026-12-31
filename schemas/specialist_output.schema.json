@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caeea.local/schemas/specialist_output.schema.json",
+  "title": "CAEEA Specialist Output Envelope",
+  "type": "object",
+  "required": ["citations", "uncertainties"],
+  "properties": {
+    "specialist": {"type": "string"},
+    "citations": {"type": "array", "items": {"type": "string"}},
+    "uncertainties": {"type": "array", "items": {"type": "string"}},
+    "architecture_decision": {},
+    "traceability": {},
+    "risk_assessment": {},
+    "hardware_design": {},
+    "evidence_requirements": {},
+    "schematic_review": {},
+    "layout_guidance": {},
+    "validation_plan": {},
+    "firmware_plan": {},
+    "code_changes": {},
+    "build_plan": {},
+    "integration_plan": {},
+    "interface_verification": {},
+    "defect_record": {},
+    "test_plan": {},
+    "test_result": {},
+    "coverage_assessment": {},
+    "optimization_plan": {},
+    "measured_result": {},
+    "tradeoffs": {}
+  },
+  "additionalProperties": true
+}

@@ -10,6 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from core.env_config import load_local_environment
+
+load_local_environment(ROOT)
+
 from core.context_selector import select_context
 from core.report_validator import validate_task_report
 from core.task_classifier import classify_task
@@ -27,8 +31,10 @@ from core.hardware_intake import (
     read_hardware_intake,
     write_hardware_intake,
 )
-from core.model_provider import MockProvider
+from core.model_provider import MockProvider, OpenAIResponsesProvider
 from core.model_orchestrator import ModelOrchestrator
+from core.specialist_coordinator import SpecialistCoordinator
+from core.qa_tools import run_registered_tool
 from core.context_budget import enforce_context_budget, estimate_context_size
 from core.context_selector import select_context_with_budget
 from core.specialist_contracts import SPECIALISTS, get_specialist, validate_specialist_request
@@ -97,6 +103,19 @@ def build_parser() -> argparse.ArgumentParser:
     model_run.add_argument("task", help="Engineering task text")
     model_run.add_argument("--specialist", choices=sorted(SPECIALISTS), default="system_architect")
     model_run.add_argument("--timeout", type=int, default=30)
+    model_run.add_argument("--provider", choices=["mock", "openai"], default="mock")
+
+    orchestrate = subparsers.add_parser("orchestrate", help="Run sequential specialist orchestration")
+    orchestrate.add_argument("task", help="Engineering task text")
+    orchestrate.add_argument("--provider", choices=["mock", "openai"], default="mock")
+    orchestrate.add_argument("--timeout", type=int, default=30)
+    orchestrate.add_argument("--max-context-chars", type=int, default=20000)
+    orchestrate.add_argument("--validations", type=Path, help="Deterministic validation records JSON")
+    orchestrate.add_argument("--state", type=Path, help="Project-state JSON input")
+    orchestrate.add_argument("--output", type=Path, help="Write structured report JSON")
+
+    qa_check = subparsers.add_parser("qa-check", help="Run a fixed deterministic engineering check")
+    qa_check.add_argument("tool", choices=["host_test", "static_analysis", "firmware_build"])
 
     context_budget = subparsers.add_parser("context-budget", help="Estimate and enforce context size")
     context_budget.add_argument("task", help="Engineering task text")
@@ -131,10 +150,45 @@ def main() -> int:
         if args.command == "model-run":
             classification = classify_task(args.task)
             selected = select_context(classification, ROOT)
-            context_paths = [item["path"] for item in selected["selected"]]
-            orchestrator = ModelOrchestrator(MockProvider(), timeout_seconds=args.timeout)
+            context_paths = []
+            for item in selected["selected"]:
+                path = ROOT / item["path"]
+                if path.is_file():
+                    context_paths.append({**item, "content": path.read_text(encoding="utf-8")})
+            provider = MockProvider() if args.provider == "mock" else OpenAIResponsesProvider()
+            orchestrator = ModelOrchestrator(provider, timeout_seconds=args.timeout)
             print_json(orchestrator.execute(args.task, context_paths, args.specialist, classification))
             return 0
+
+        if args.command == "orchestrate":
+            provider = MockProvider() if args.provider == "mock" else OpenAIResponsesProvider()
+            orchestrator = ModelOrchestrator(provider, timeout_seconds=args.timeout)
+            coordinator = SpecialistCoordinator(orchestrator, max_context_chars=args.max_context_chars)
+            report = execute_workflow(
+                task_text=args.task,
+                repository_root=ROOT,
+                validation_path=args.validations.resolve() if args.validations else None,
+                state_path=args.state.resolve() if args.state else None,
+                specialist_coordinator=coordinator,
+            )
+            errors = validate_task_report(report)
+            if errors:
+                print("Report validation failed:", file=sys.stderr)
+                for error in errors:
+                    print("- " + error, file=sys.stderr)
+                return 2
+            if args.output:
+                output = args.output.resolve()
+                write_report(report, output)
+                print(str(output.relative_to(ROOT)) if output.is_relative_to(ROOT) else str(output))
+            else:
+                print_json(report)
+            return 0
+
+        if args.command == "qa-check":
+            result = run_registered_tool({"tool": args.tool, "arguments": {}}, ROOT)
+            print_json(result)
+            return 0 if result["status"] in {"passed", "not-run"} else 1
 
         if args.command == "context-budget":
             classification = classify_task(args.task)

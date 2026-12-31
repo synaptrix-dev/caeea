@@ -11,6 +11,7 @@
     "unresolved_issues": {"type": "array", "items": {"type": "string"}},
     "validated_requirements": {"type": "array", "items": {"type": "string"}},
     "validation_runs": {"type": "array", "items": {"type": "object"}},
+    "specialist_runs": {"type": "array", "items": {"type": "object"}},
     "last_audit": {"type": "string"}
   },
   "additionalProperties": true
