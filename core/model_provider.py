@@ -148,10 +148,32 @@ class OpenAIResponsesProvider(ProviderAdapter):
             with urlopen(http_request, timeout=request.timeout_seconds) as response:
                 payload = json.loads(response.read().decode("utf-8"))
         except HTTPError as error:
-            retryable = error.code == 429 or error.code >= 500
+            provider_error = {}
+            if error.code == 429:
+                try:
+                    error_payload = json.loads(error.read(65536).decode("utf-8"))
+                    if isinstance(error_payload, dict) and isinstance(error_payload.get("error"), dict):
+                        provider_error = error_payload["error"]
+                except (UnicodeDecodeError, json.JSONDecodeError, OSError):
+                    pass
+
+            provider_code = provider_error.get("code")
+            provider_type = provider_error.get("type")
+            if error.code == 429 and (provider_code == "insufficient_quota" or provider_type == "insufficient_quota"):
+                failure_code = "insufficient_quota"
+                message = "OpenAI quota or billing limit reached (HTTP 429)"
+                retryable = False
+            elif error.code == 429 and (provider_code == "rate_limit_exceeded" or provider_type == "rate_limit_exceeded"):
+                failure_code = "rate_limit_exceeded"
+                message = "OpenAI rate limit reached (HTTP 429)"
+                retryable = True
+            else:
+                failure_code = "http_" + str(error.code)
+                message = "OpenAI request failed with HTTP status " + str(error.code)
+                retryable = error.code >= 500
             raise ProviderFailure(
-                "OpenAI request failed with HTTP status " + str(error.code),
-                code="http_" + str(error.code),
+                message,
+                code=failure_code,
                 retryable=retryable,
             ) from error
         except URLError as error:

@@ -238,7 +238,11 @@ def main() -> int:
             return 0
 
         if args.command == "generate-firmware":
-            orchestrator = ModelOrchestrator(OpenAIResponsesProvider(), timeout_seconds=args.timeout)
+            orchestrator = ModelOrchestrator(
+                OpenAIResponsesProvider(),
+                timeout_seconds=args.timeout,
+                max_retries=0,
+            )
             result = generate_and_verify_firmware(
                 args.task,
                 orchestrator,

@@ -124,18 +124,37 @@ class SpecialistQualityTests(unittest.TestCase):
 class ProviderFailureTests(unittest.TestCase):
     def test_rate_limit_is_retryable_and_does_not_expose_body(self):
         provider = OpenAIResponsesProvider(model="test-model", api_key="test-key")
+        body = b'{"error":{"type":"rate_limit_exceeded","code":"rate_limit_exceeded","message":"private diagnostic"}}'
         error = HTTPError(
             provider.endpoint,
             429,
             "rate limited",
             hdrs=None,
-            fp=None,
+            fp=__import__("io").BytesIO(body),
         )
         with patch("core.model_provider.urlopen", side_effect=error):
             with self.assertRaises(ProviderFailure) as raised:
                 provider.complete(ModelRequest("Minimal verification", []), "light")
         self.assertTrue(raised.exception.retryable)
-        self.assertEqual(raised.exception.code, "http_429")
+        self.assertEqual(raised.exception.code, "rate_limit_exceeded")
+        self.assertNotIn("test-key", str(raised.exception))
+        self.assertNotIn("private diagnostic", str(raised.exception))
+
+    def test_quota_429_is_not_retryable(self):
+        provider = OpenAIResponsesProvider(model="test-model", api_key="test-key")
+        body = b'{"error":{"type":"insufficient_quota","code":"insufficient_quota"}}'
+        error = HTTPError(
+            provider.endpoint,
+            429,
+            "quota",
+            hdrs=None,
+            fp=__import__("io").BytesIO(body),
+        )
+        with patch("core.model_provider.urlopen", side_effect=error):
+            with self.assertRaises(ProviderFailure) as raised:
+                provider.complete(ModelRequest("Minimal verification", []), "light")
+        self.assertFalse(raised.exception.retryable)
+        self.assertEqual(raised.exception.code, "insufficient_quota")
         self.assertNotIn("test-key", str(raised.exception))
 
 

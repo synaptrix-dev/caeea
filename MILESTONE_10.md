@@ -15,13 +15,15 @@ Local formatting and staged-safety evidence is available. Live provider verifica
 
 ## Live provider boundary
 
-The credential variables are set locally, but the earlier live attempt returned HTTP 401. M10 does not retry provider calls until authorization is corrected outside the source tree. Run the redacted preflight only:
+The OpenAI SDK model-catalog request succeeded and returned 95 accessible models, confirming key authentication for that endpoint. The first Responses API generation request then returned `insufficient_quota` (HTTP 429); this is a non-retryable quota/billing condition, not an invalid-key diagnosis. No generated candidate or provider usage was returned. The request was made once with automatic retries disabled. The full sanitized report is at `/tmp/caeea-m10-gpio2-live-report.json`.
+
+Do not make another model call until the API project has available quota/billing. The redacted preflight does not test quota:
 
 ```sh
 .venv/bin/python scripts/provider_preflight.py
 ```
 
-This script reports key/model state and never prints credential values. Live verification and the existing `generate-firmware` command remain opt-in and should be run only after authorization is corrected.
+This script reports key/model state and never prints credential values. Re-run generation only after quota/billing is corrected.
 
 ## First live experiment
 
@@ -32,7 +34,7 @@ The first experiment remains intentionally narrow:
   "Implement a non-blocking GPIO2 LED policy update"
 ```
 
-The candidate must be staged in the temporary copy and evaluated for formatting, static analysis, host tests, firmware build, GPIO/boot constraints, requirement coverage and human approval. No live candidate or accepted outcome exists yet.
+The candidate must be staged in the temporary copy and evaluated for formatting, static analysis, host tests, firmware build, GPIO/boot constraints, requirement coverage and human approval. The first attempt was rejected before content generation because of `insufficient_quota`; no live candidate or accepted outcome exists yet.
 
 ## Requirement linkage
 
@@ -63,9 +65,8 @@ Their pending validation envelope is in `records/examples/m10_gpio_validations.j
 
 ## Remaining live work
 
-1. Correct the API key/project authorization outside source control.
-2. Run `scripts/provider_preflight.py` and the minimal live provider check if authorization becomes valid.
-3. Capture a successful provider response and reported usage once, not in a retry loop.
-4. Run the narrow GPIO2 generation task.
-5. Link passed candidate validation records to all applicable REQ-GPIO IDs.
-6. Compare A/B/C with explicit call and cost records, accepting only an independently reviewed outcome.
+1. Enable API billing or restore quota for the project associated with the key; do not rotate a valid key solely because of `insufficient_quota`.
+2. After quota is available, make one minimal Responses API request and capture provider-reported usage.
+3. Run the narrow GPIO2 generation task once.
+4. Link passed candidate validation records to all applicable REQ-GPIO IDs.
+5. Compare A/B/C with explicit call and cost records, accepting only an independently reviewed outcome.
