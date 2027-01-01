@@ -68,5 +68,5 @@ Their pending validation envelope is in `records/examples/m10_gpio_validations.j
 1. Enable API billing or restore quota for the project associated with the key; do not rotate a valid key solely because of `insufficient_quota`.
 2. After quota is available, make one minimal Responses API request and capture provider-reported usage.
 3. Run the narrow GPIO2 generation task once.
-4. Link passed candidate validation records to all applicable REQ-GPIO IDs.
-5. Compare A/B/C with explicit call and cost records, accepting only an independently reviewed outcome.
+5. Link passed candidate validation records to all applicable REQ-GPIO IDs.
+6. Compare A/B/C with explicit call and cost records, accepting only an independently reviewed outcome.
